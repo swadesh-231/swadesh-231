@@ -5,7 +5,7 @@
 -->
 
 <p align="center">
-  <img src="assets/krishna-hero.jpg" width="100%"
+  <img src="assets/krishna-banner.jpg" width="100%"
        alt="Crayon illustration of Krishna playing the flute before a golden moon, with a Kurukshetra chariot on the horizon.">
 </p>
 
