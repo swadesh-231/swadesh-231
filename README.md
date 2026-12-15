@@ -4,9 +4,14 @@
 -->
 
 <p align="center">
-  <img src="assets/hero.jpg" width="100%"
-       alt="Swadesh Chatterjee. Backend Engineer, Building Systems That Matter. Set beside a crayon illustration of Krishna playing the flute before a golden aura, with a Kurukshetra chariot on the horizon.">
+  <img src="assets/krishna-art.jpg" width="100%"
+       alt="Crayon illustration of Krishna playing the flute before a golden aura, with a Kurukshetra chariot on the horizon.">
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/name-lockup.png">
+  <img src="assets/name-lockup-light.png" width="100%" alt="Swadesh Chatterjee. Backend Engineer, Building Systems That Matter.">
+</picture>
 
 <p align="center">
   <a href="https://www.swadesh.dev"><b>swadesh.dev</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.linkedin.com/in/swadeshchatterjee">LinkedIn</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://x.com/Swadesh072">X</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://leetcode.com/u/swadesh072/">LeetCode</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.swadesh.dev/resume">Resume</a>
