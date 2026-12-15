@@ -1,30 +1,28 @@
 <!--
-  Profile README for swadesh-231. Krishna × Mahabharata edition.
-  Artwork lives in /assets. Stats in /assets/stats are regenerated daily by
-  .github/workflows/profile-stats.yml (no third-party stats services).
+  Profile README for swadesh-231. Artwork and type live in /assets.
+  Stats in /assets/stats are regenerated daily by .github/workflows/profile-stats.yml.
 -->
 
 <p align="center">
-  <img src="assets/krishna-banner.jpg" width="100%"
-       alt="Crayon illustration of Krishna playing the flute before a golden moon, with a Kurukshetra chariot on the horizon.">
+  <img src="assets/hero.jpg" width="100%"
+       alt="Swadesh Chatterjee. Backend Engineer, Building Systems That Matter. Set beside a crayon illustration of Krishna playing the flute before a golden aura, with a Kurukshetra chariot on the horizon.">
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/name.png">
-  <img src="assets/name-light.png" width="100%" alt="Swadesh Chatterjee. Backend Software Engineer. Java, Spring Boot, TypeScript.">
-</picture>
+<p align="center">
+  <a href="https://www.swadesh.dev"><b>swadesh.dev</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.linkedin.com/in/swadeshchatterjee">LinkedIn</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://x.com/Swadesh072">X</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://leetcode.com/u/swadesh072/">LeetCode</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.swadesh.dev/resume">Resume</a>
+</p>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-about.png">
-  <img src="assets/h-about-light.png" width="100%" alt="Adhyaya I: The Engineer (About)">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-about.png">
+  <img src="assets/sec-about-light.png" width="100%" alt="01 About">
 </picture>
 
-I build backend systems and ship them end to end, from the data model and APIs to the deploy and the UI on top. Most of my work is in **Java and Spring Boot**, with **TypeScript** for everything that meets the browser. I'm currently learning **Go** and exploring **distributed systems** and **GenAI**, and I'm drawn to open source.
+I'm a backend engineer who builds products end to end: system design, APIs, data, and the deploy. Most of my work is in **Java and Spring Boot**, with **TypeScript** wherever the browser is involved. I'm currently learning **Go**, exploring **distributed systems**, and spending more time in **open source**.
 
 <p>
-<code>NOW</code>&nbsp;&nbsp;Freelance software engineer. I take client projects from scoping to production and keep them running.<br>
+<code>NOW</code>&nbsp;&nbsp;Freelance software engineer, taking client projects from scoping to production.<br>
 <code>BEFORE</code>&nbsp;&nbsp;Web development intern at CodSoft · Spring Boot + Kafka backend simulation at Forage<br>
 <code>STUDIED</code>&nbsp;&nbsp;B.Tech, Computer Engineering. Lovely Professional University, 2024
 </p>
@@ -32,8 +30,8 @@ I build backend systems and ship them end to end, from the data model and APIs t
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-arsenal.png">
-  <img src="assets/h-arsenal-light.png" width="100%" alt="Adhyaya II: The Arsenal (Technical stack)">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-arsenal.png">
+  <img src="assets/sec-arsenal-light.png" width="100%" alt="02 Technical Arsenal">
 </picture>
 
 <p align="center">
@@ -44,22 +42,22 @@ I build backend systems and ship them end to end, from the data model and APIs t
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-projects.png">
-  <img src="assets/h-projects-light.png" width="100%" alt="Adhyaya III: The Campaigns (Featured projects)">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-work.png">
+  <img src="assets/sec-work-light.png" width="100%" alt="03 Selected Work">
 </picture>
 
 <p align="center">
   <a href="https://github.com/swadesh-231/DevForge"><img src="assets/project-devforge.png" width="49%" alt="DevForge: backend for an AI app builder. Java 21, Spring Boot 4, Spring AI, PostgreSQL, JWT. Opens the repository."></a>
-  <a href="https://github.com/swadesh-231/zivo"><img src="assets/project-zivo.png" width="49%" alt="Zivo: turns a one-line idea into a six-screen mobile app design using agents and an E2B sandbox. Next.js, TypeScript, Inngest, E2B, Drizzle. Opens the repository."></a>
-  <a href="https://mergelens.vercel.app"><img src="assets/project-mergelens.png" width="49%" alt="MergeLens: AI code reviewer for GitHub pull requests. Next.js, TypeScript, Drizzle, GitHub App. Opens the live site."></a>
-  <a href="https://postzen.vercel.app"><img src="assets/project-postzen.png" width="49%" alt="Postzen: social media scheduler for X, LinkedIn, Instagram, Facebook and Threads. Next.js 16, Drizzle, PostgreSQL, AI SDK, Inngest. Opens the live site."></a>
+  <a href="https://github.com/swadesh-231/zivo"><img src="assets/project-zivo.png" width="49%" alt="Zivo: turns a one-line idea into a six-screen mobile app design using agents and an E2B sandbox. Opens the repository."></a>
+  <a href="https://mergelens.vercel.app"><img src="assets/project-mergelens.png" width="49%" alt="MergeLens: AI code reviewer for GitHub pull requests. Opens the live site."></a>
+  <a href="https://postzen.vercel.app"><img src="assets/project-postzen.png" width="49%" alt="Postzen: social media scheduler for X, LinkedIn, Instagram, Facebook and Threads. Opens the live site."></a>
 </p>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-stats.png">
-  <img src="assets/h-stats-light.png" width="100%" alt="Adhyaya IV: The Ledger (GitHub activity)">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-activity.png">
+  <img src="assets/sec-activity-light.png" width="100%" alt="04 GitHub Activity">
 </picture>
 
 <p align="center">
@@ -71,8 +69,8 @@ I build backend systems and ship them end to end, from the data model and APIs t
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-connect.png">
-  <img src="assets/h-connect-light.png" width="100%" alt="Adhyaya V: The Council (Connect)">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-connect.png">
+  <img src="assets/sec-connect-light.png" width="100%" alt="05 Connect">
 </picture>
 
 <p align="center">
@@ -81,11 +79,4 @@ I build backend systems and ship them end to end, from the data model and APIs t
   <a href="https://x.com/Swadesh072"><img src="assets/link-x.png" width="32%" alt="X: @Swadesh072"></a>
   <a href="https://leetcode.com/u/swadesh072/"><img src="assets/link-leetcode.png" width="32%" alt="LeetCode: swadesh072"></a>
   <a href="https://www.swadesh.dev/resume"><img src="assets/link-resume.png" width="32%" alt="Resume: swadesh.dev/resume"></a>
-</p>
-
-<br>
-
-<p align="center">
-  <img src="assets/closing-kurukshetra.png" width="100%"
-       alt="Closing panel: a chariot at Kurukshetra at dusk, beneath Bhagavad Gita 2.47 in Sanskrit, translated as: Your right is to the work alone, never to its fruits.">
 </p>
