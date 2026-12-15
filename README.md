@@ -5,8 +5,8 @@
 -->
 
 <p align="center">
-  <img src="assets/krishna-mahabharata-pixel-art.png" width="100%"
-       alt="Pixel-art mosaic: Krishna playing the flute before a golden Sudarshana Chakra, under a cosmic sky, with a Kurukshetra chariot on the horizon. Title: Swadesh Chatterjee, Backend Software Engineer. Strategy in the design. Discipline in the code.">
+  <img src="assets/krishna-hero.jpg" width="100%"
+       alt="Crayon illustration of Krishna playing the flute before a golden moon, with a Kurukshetra chariot on the horizon. Swadesh Chatterjee, Backend Software Engineer: Java, Spring Boot, TypeScript.">
 </p>
 
 <br>
