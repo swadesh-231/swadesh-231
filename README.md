@@ -6,8 +6,13 @@
 
 <p align="center">
   <img src="assets/krishna-hero.jpg" width="100%"
-       alt="Crayon illustration of Krishna playing the flute before a golden moon, with a Kurukshetra chariot on the horizon. Swadesh Chatterjee, Backend Software Engineer: Java, Spring Boot, TypeScript.">
+       alt="Crayon illustration of Krishna playing the flute before a golden moon, with a Kurukshetra chariot on the horizon.">
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/name.png">
+  <img src="assets/name-light.png" width="100%" alt="Swadesh Chatterjee. Backend Software Engineer. Java, Spring Boot, TypeScript.">
+</picture>
 
 <br>
 
