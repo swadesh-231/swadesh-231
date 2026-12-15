@@ -8,15 +8,6 @@
        alt="Crayon illustration of Krishna playing the flute before a golden aura, with a Kurukshetra chariot on the horizon.">
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/name-lockup.png">
-  <img src="assets/name-lockup-light.png" width="100%" alt="Swadesh Chatterjee. Backend Engineer, Building Systems That Matter.">
-</picture>
-
-<p align="center">
-  <a href="https://www.swadesh.dev"><b>swadesh.dev</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.linkedin.com/in/swadeshchatterjee">LinkedIn</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://x.com/Swadesh072">X</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://leetcode.com/u/swadesh072/">LeetCode</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.swadesh.dev/resume">Resume</a>
-</p>
-
 <br>
 
 <picture>
@@ -24,12 +15,9 @@
   <img src="assets/sec-about-light.png" width="100%" alt="01 About">
 </picture>
 
-I'm a backend engineer who builds products end to end: system design, APIs, data, and the deploy. Most of my work is in **Java and Spring Boot**, with **TypeScript** wherever the browser is involved. I'm currently learning **Go**, exploring **distributed systems**, and spending more time in **open source**.
-
-<p>
-<code>NOW</code>&nbsp;&nbsp;Freelance software engineer, taking client projects from scoping to production.<br>
-<code>BEFORE</code>&nbsp;&nbsp;Web development intern at CodSoft · Spring Boot + Kafka backend simulation at Forage<br>
-<code>STUDIED</code>&nbsp;&nbsp;B.Tech, Computer Engineering. Lovely Professional University, 2024
+<p align="center">
+  <img src="assets/about-panel.png" width="100%"
+       alt="Swadesh Chatterjee. Backend Engineer, Building Systems That Matter. I build products end to end: system design, APIs, data and the deploy. Most of my work is in Java and Spring Boot, with TypeScript wherever the browser is involved. Currently learning Go, exploring distributed systems, and spending more time in open source. Now: freelance software engineer. Before: web development intern at CodSoft; Spring Boot and Kafka backend simulation at Forage. Studied: B.Tech in Computer Engineering, Lovely Professional University, 2024.">
 </p>
 
 <br>
