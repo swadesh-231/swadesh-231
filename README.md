@@ -1,6 +1,6 @@
 # Hi 👋, I'm Swadesh Chatterjee
 
-### A seasoned Java developer
+### Fullstack Developer
 
 - 👨‍💻 All of my projects are available at **[swadesh.dev](https://www.swadesh.dev/)**
 
