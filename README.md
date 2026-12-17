@@ -2,13 +2,13 @@
   <img src="assets/brand/hero.svg" width="100%" alt="Swadesh Chatterjee — Backend, DevOps and AI engineer">
 </p>
 
-<p align="center">
+<!-- <p align="center">
   <a href="https://www.swadesh.dev/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-portfolio-light.svg"><img src="assets/brand/link-portfolio.svg" height="36" alt="Portfolio: swadesh.dev"></picture></a>
   <a href="https://www.linkedin.com/in/swadeshchatterjee/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-linkedin-light.svg"><img src="assets/brand/link-linkedin.svg" height="36" alt="LinkedIn"></picture></a>
   <a href="https://x.com/Swadesh072"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-x-light.svg"><img src="assets/brand/link-x.svg" height="36" alt="X: @Swadesh072"></picture></a>
   <a href="https://leetcode.com/u/swadesh072/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-leetcode-light.svg"><img src="assets/brand/link-leetcode.svg" height="36" alt="LeetCode"></picture></a>
   <a href="https://www.swadesh.dev/resume"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-resume-light.svg"><img src="assets/brand/link-resume.svg" height="36" alt="Resume"></picture></a>
-</p>
+</p> -->
 
 ---
 
