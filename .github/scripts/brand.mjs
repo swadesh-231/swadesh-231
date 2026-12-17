@@ -29,7 +29,7 @@ const PERSON = {
 const SECTIONS = [["01", "ABOUT"], ["02", "SELECTED WORK"], ["03", "STACK"], ["04", "ACTIVITY"]];
 
 const LINKS = [
-  { id: "portfolio", label: "swadesh.dev", icon: "globe" },
+  { id: "portfolio", label: "swadesh.dev", icon: "monogram" },
   { id: "linkedin", label: "LinkedIn", icon: "linkedin" },
   { id: "x", label: "@Swadesh072", icon: "x" },
   { id: "leetcode", label: "LeetCode", icon: "leetcode" },
@@ -66,7 +66,41 @@ const STACK = [
   ["EXPLORING", [["go", "Go", "learning"]]],
 ];
 
+// ================================================================ logos
+// Full-colour logos from devicon (MIT, see logos/LICENSE-devicon). Near-black fills are
+// swapped for the theme's foreground in dark mode so they stay visible.
+const LOGO_DIR = join(here, "logos");
+let logoSeq = 0;
+function hexLum(hex) {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function logo(name, x, y, size, t, mode) {
+  let src;
+  try { src = readFileSync(join(LOGO_DIR, `${name}.svg`), "utf8"); } catch { return null; }
+  const vb = (src.match(/viewBox="([^"]+)"/) || [, "0 0 128 128"])[1];
+  let inner = src.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  const pre = `l${++logoSeq}_`;
+  inner = inner.replace(/id="([^"]+)"/g, `id="${pre}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${pre}$1)`).replace(/(xlink:)?href="#([^"]+)"/g, `href="#${pre}$2"`);
+  if (mode === "dark") inner = inner.replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, (c) => (hexLum(c) < 0.12 ? t.fg : c));
+  // Paths with no fill default to black.
+  if (mode === "dark") inner = inner.replace(/<path(?![^>]*fill=)/g, `<path fill="${t.fg}"`);
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${vb}">${inner}</svg>`;
+}
+
 // ================================================================ glyphs
+// Brand logo if we have one, else a single-colour glyph.
+function mark(name, x, y, size, t, mode, color = t.fg) {
+  const map = { springboot: "spring", springsecurity: "spring", spring: "spring", kafka: "apachekafka", nodejs: "nodejs", aws: "amazonwebservices", tailwind: "tailwindcss", nextjs: "nextjs" };
+  if (name === "monogram") return monogram(x, y, size, t);
+  // Logos that are mostly black/very dark: use a crisp single-colour mark on dark backgrounds.
+  const DARK_MONO = new Set(["kafka", "prisma", "mysql", "nextjs"]);
+  if (mode === "dark" && DARK_MONO.has(name)) return glyph(name, x, y, size, color);
+  return logo(map[name] || name, x, y, size, t, mode) ?? glyph(name, x, y, size, color).replace("var(--inv)", t.bg);
+}
+
 // Draws a 24x24 glyph at (x,y) scaled to `size`.
 function glyph(name, x, y, size, color) {
   const s = size / 24;
@@ -85,7 +119,7 @@ function glyph(name, x, y, size, color) {
 }
 
 // Monogram: rounded square, lowercase "sc", accent cursor block.
-function logo(x, y, size, t) {
+function monogram(x, y, size, t) {
   const s = size / 64;
   return `<g transform="translate(${x} ${y}) scale(${s})">
 <rect width="64" height="64" rx="16" fill="${t.fg}"/>
@@ -113,7 +147,7 @@ function header(t) {
   }).join("\n");
   const body = `${card(W, H, t, 20)}
 <defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath></defs><g clip-path="url(#hc)">${dots(W, H, t, "h")}</g>
-${logo(64, 64, 64, t)}
+${monogram(64, 64, 64, t)}
 <text x="64" y="190" style="font-size:54px;font-weight:600;letter-spacing:-1.6px">${esc(PERSON.name)}</text>
 <rect x="64" y="222" width="8" height="8" rx="1" fill="${t.accent}"/>
 <text x="82" y="230" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
@@ -139,7 +173,7 @@ function linkButton(t, l) {
   const inv = `style="--inv:${t.bg}"`;
   const ax = W - pad - 10;
   const body = `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${(H - 1) / 2}" fill="${t.surface}" stroke="${t.border}"/>
-<g ${inv}>${glyph(l.icon, pad, (H - ic) / 2, ic, t.fg).replace("var(--inv)", t.bg)}</g>
+<g ${inv}>${mark(l.icon, pad, (H - ic) / 2, ic, t, t.mode)}</g>
 <text x="${pad + ic + 12}" y="${H / 2 + 6}" style="font-size:17px;font-weight:500">${esc(l.label)}</text>
 <path d="M${ax} ${H / 2 + 5} l10 -10 M${ax + 2} ${H / 2 - 5} h8 v8" fill="none" stroke="${t.fg3}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   return svg(W, H, t, body, l.label);
@@ -170,6 +204,12 @@ ${chips}`;
   return svg(W, H, t, body, `${p.name}: ${p.desc} Built with ${p.tags.join(", ")}.`);
 }
 
+const TINT = {
+  drizzle: (t) => (t.mode === "dark" ? "#C5F74F" : t.fg),
+  rag: (t) => t.accent,
+  agent: (t) => t.accent,
+};
+
 function stack(t) {
   const W = 1200, X = 48, LW = 170, rowH = 64, tileH = 46, gap = 10;
   let y = 44, body = "";
@@ -180,7 +220,7 @@ function stack(t) {
       const nw = note ? measure(note, 12, "mono") + 26 : 0;
       const w = 16 + 22 + 10 + measure(name, 16, 500) + 18 + nw;
       body += `<rect x="${x}" y="${y}" width="${w}" height="${tileH}" rx="10" fill="${t.surface}" stroke="${t.border}"${note ? ` stroke-dasharray="4 4"` : ""}/>${note ? `<text x="${x + w - nw + 6}" y="${y + tileH / 2 + 4}" class="mono" style="font-size:12px;fill:${t.accent}">${note}</text>` : ""}
-${glyph(icon, x + 16, y + (tileH - 22) / 2, 22, t.fg).replace("var(--inv)", t.bg)}
+${mark(icon, x + 16, y + (tileH - 22) / 2, 22, t, t.mode, TINT[icon]?.(t) ?? t.fg)}
 <text x="${x + 16 + 22 + 10}" y="${y + tileH / 2 + 6}" style="font-size:16px;font-weight:500">${esc(name)}</text>`;
       x += w + gap;
     }
@@ -197,7 +237,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(OUT, { recursive: true });
   let n = 0;
   const put = (name, s) => { writeFileSync(join(OUT, name), s); n++; };
-  for (const [mode, t] of Object.entries(THEMES)) {
+  for (const [mode, base] of Object.entries(THEMES)) {
+    const t = { ...base, mode };
     const sfx = mode === "dark" ? "" : "-light";
     put(`header${sfx}.svg`, header(t));
     put(`stack${sfx}.svg`, stack(t));
