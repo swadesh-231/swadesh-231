@@ -141,18 +141,49 @@ function dots(w, h, t, id) {
 const b64 = (f) => readFileSync(join(here, f)).toString("base64");
 
 function header(t) {
-  const W = 1200, H = 340, P = 22;
-  const ph = H - P * 2, px = W - P - ph;           // square portrait, right side
+  const W = 1200, H = 380, X = 64;
+  const pw = 400, px = W - pw;                       // portrait panel, flush right, full height
+  const fade = 170;                                  // how far the portrait melts into the card
+
+  // Left column: everything stacked and centred vertically against the card.
+  const nameY = 0, roleY = 40, tagY = 84, ruleY = 112, specY = 146;
+  const rows = Math.ceil(PERSON.spec.length / 2), rowH = 26;
+  const top = 84;                                    // label sits 84px above the name baseline
+  const blockH = top + specY + (rows - 1) * rowH;
+  const oy = Math.round((H - blockH) / 2) + top;
+  const colW = 300;
+  const spec = PERSON.spec.map(([k, v], i) => {
+    const cx = X + (i % 2) * colW, cy = oy + specY + Math.floor(i / 2) * rowH;
+    return `<text x="${cx}" y="${cy}" class="mono" style="font-size:12px;letter-spacing:1.2px;fill:${t.fg3}">${esc(k.toUpperCase())}</text>
+<text x="${cx + 74}" y="${cy}" class="mono" style="font-size:13px;fill:${t.fg2}">${esc(v)}</text>`;
+  }).join("\n");
+
   const body = `${card(W, H, t, 20)}
-<defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath>
-<clipPath id="pc"><rect x="${px}" y="${P}" width="${ph}" height="${ph}" rx="14"/></clipPath></defs>
-<g clip-path="url(#hc)">${dots(px - 24, H, t, "h")}</g>
-<text x="64" y="126" class="label" style="fill:${t.fg3}">~/swadesh</text>
-<text x="62" y="192" style="font-size:56px;font-weight:600;letter-spacing:-1.8px">${esc(PERSON.name)}</text>
-<rect x="64" y="218" width="8" height="8" rx="1" fill="${t.accent}"/>
-<text x="82" y="226" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
-<image href="data:image/jpeg;base64,${b64("portrait.jpg")}" x="${px}" y="${P}" width="${ph}" height="${ph}" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>
-<rect x="${px + 0.5}" y="${P + 0.5}" width="${ph - 1}" height="${ph - 1}" rx="14" fill="none" stroke="${t.border}"/>`;
+<defs>
+<clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath>
+<linearGradient id="pf" x1="0" x2="1" y1="0" y2="0">
+  <stop offset="0" stop-color="${t.bg}" stop-opacity="1"/>
+  <stop offset="${(fade / pw).toFixed(3)}" stop-color="${t.bg}" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="pb" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0.72" stop-color="${t.bg}" stop-opacity="0"/>
+  <stop offset="1" stop-color="${t.bg}" stop-opacity="${t.mode === "dark" ? 0.85 : 0.6}"/>
+</linearGradient>
+</defs>
+<g clip-path="url(#hc)">
+${dots(px, H, t, "h")}
+<image href="data:image/jpeg;base64,${b64("portrait.jpg")}" x="${px}" y="0" width="${pw}" height="${H}" preserveAspectRatio="xMidYMid slice"${t.mode === "dark" ? ` opacity="0.86"` : ""}/>
+<rect x="${px}" y="0" width="${pw}" height="${H}" fill="url(#pf)"/>
+<rect x="${px}" y="0" width="${pw}" height="${H}" fill="url(#pb)"/>
+</g>
+<circle cx="${X + 4}" cy="${oy - 80}" r="4" fill="${t.accent}"/>
+<text x="${X + 16}" y="${oy - 76}" class="label">~/swadesh  ·  bengaluru, in</text>
+<text x="${X - 2}" y="${oy + nameY}" style="font-size:58px;font-weight:600;letter-spacing:-2px">${esc(PERSON.name)}</text>
+<text x="${X}" y="${oy + roleY}" class="mono" style="font-size:14px;letter-spacing:3px;fill:${t.accent}">${esc(PERSON.role)}</text>
+<text x="${X}" y="${oy + tagY}" style="font-size:19px;fill:${t.fg2}">${esc(PERSON.tagline)}</text>
+<line x1="${X}" y1="${oy + ruleY}" x2="${X + colW * 2 - 40}" y2="${oy + ruleY}" stroke="${t.border}"/>
+${spec}
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="20" fill="none" stroke="${t.border}"/>`;
   return svg(W, H, t, body, `${PERSON.name} — Backend, DevOps and AI engineer`);
 }
 
