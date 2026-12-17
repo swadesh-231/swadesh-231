@@ -65,16 +65,6 @@ export function measure(str, size, weight = 400) {
   return w * size;
 }
 
-export function wrap(str, size, maxWidth, weight = 400) {
-  const lines = []; let line = "";
-  for (const word of str.split(/\s+/)) {
-    const next = line ? `${line} ${word}` : word;
-    if (measure(next, size, weight) > maxWidth && line) { lines.push(line); line = word; } else line = next;
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 export function svg(w, h, t, body, title) {

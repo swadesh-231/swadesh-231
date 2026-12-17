@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/hero2-light.svg"><img src="assets/brand/hero2.svg" width="100%" alt="Swadesh Chatterjee — Backend, DevOps and AI engineer"></picture>
+  <img src="assets/brand/hero.svg" width="100%" alt="Swadesh Chatterjee — Backend, DevOps and AI engineer">
 </p>
 
 <p align="center">
