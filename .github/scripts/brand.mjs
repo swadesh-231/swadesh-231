@@ -141,9 +141,9 @@ function dots(w, h, t, id) {
 const b64 = (f) => readFileSync(join(here, f)).toString("base64");
 
 function header(t) {
-  const W = 1200, H = 320, X = 64;
-  const pw = 400, px = W - pw;                       // portrait panel, flush right, full height
-  const fade = 170;                                  // how far the portrait melts into the card
+  const W = 1200, H = 340, X = 64;
+  const pw = Math.round(H * 980 / 676), px = W - pw;                       // portrait panel, flush right, full height
+  const fade = 110;                                  // how far the portrait melts into the card
 
   // Left column: label, name, role — centred vertically against the card.
   const top = 84, roleY = 46;                        // label 84px above name baseline; role 46px below
@@ -156,19 +156,14 @@ function header(t) {
   <stop offset="0" stop-color="${t.bg}" stop-opacity="1"/>
   <stop offset="${(fade / pw).toFixed(3)}" stop-color="${t.bg}" stop-opacity="0"/>
 </linearGradient>
-<linearGradient id="pb" x1="0" x2="0" y1="0" y2="1">
-  <stop offset="0.72" stop-color="${t.bg}" stop-opacity="0"/>
-  <stop offset="1" stop-color="${t.bg}" stop-opacity="${t.mode === "dark" ? 0.85 : 0.6}"/>
-</linearGradient>
 </defs>
 <g clip-path="url(#hc)">
 ${dots(px, H, t, "h")}
-<image href="data:image/jpeg;base64,${b64("portrait.jpg")}" x="${px}" y="0" width="${pw}" height="${H}" preserveAspectRatio="xMidYMid slice"${t.mode === "dark" ? ` opacity="0.86"` : ""}/>
+<image href="data:image/jpeg;base64,${b64("portrait.jpg")}" x="${px}" y="0" width="${pw}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
 <rect x="${px}" y="0" width="${pw}" height="${H}" fill="url(#pf)"/>
-<rect x="${px}" y="0" width="${pw}" height="${H}" fill="url(#pb)"/>
 </g>
 <circle cx="${X + 4}" cy="${oy - 80}" r="4" fill="${t.accent}"/>
-<text x="${X + 16}" y="${oy - 76}" class="label">~/swadesh  ·  bengaluru, in</text>
+<text x="${X + 16}" y="${oy - 76}" class="label">~/swadesh</text>
 <text x="${X - 2}" y="${oy}" style="font-size:64px;font-weight:600;letter-spacing:-2px">${esc(PERSON.name)}</text>
 <text x="${X}" y="${oy + roleY}" class="mono" style="font-size:15px;letter-spacing:3.2px;fill:${t.accent}">${esc(PERSON.role)}</text>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="20" fill="none" stroke="${t.border}"/>`;
@@ -257,7 +252,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const [mode, base] of Object.entries(THEMES)) {
     const t = { ...base, mode };
     const sfx = mode === "dark" ? "" : "-light";
-    put(`hero2${sfx}.svg`, header(t));
+    put(`hero2${sfx}.svg`, header({ ...THEMES.dark, mode: "dark" }));
     put(`stack${sfx}.svg`, stack(t));
     SECTIONS.forEach((s) => put(`sec-${s[1].toLowerCase().replace(/\s+/g, "-")}${sfx}.svg`, section(t, s)));
     LINKS.forEach((l) => put(`link-${l.id}${sfx}.svg`, linkButton(t, l)));
