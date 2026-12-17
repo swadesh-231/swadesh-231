@@ -141,22 +141,13 @@ function dots(w, h, t, id) {
 const b64 = (f) => readFileSync(join(here, f)).toString("base64");
 
 function header(t) {
-  const W = 1200, H = 380, X = 64;
+  const W = 1200, H = 320, X = 64;
   const pw = 400, px = W - pw;                       // portrait panel, flush right, full height
   const fade = 170;                                  // how far the portrait melts into the card
 
-  // Left column: everything stacked and centred vertically against the card.
-  const nameY = 0, roleY = 40, tagY = 84, ruleY = 112, specY = 146;
-  const rows = Math.ceil(PERSON.spec.length / 2), rowH = 26;
-  const top = 84;                                    // label sits 84px above the name baseline
-  const blockH = top + specY + (rows - 1) * rowH;
-  const oy = Math.round((H - blockH) / 2) + top;
-  const colW = 300;
-  const spec = PERSON.spec.map(([k, v], i) => {
-    const cx = X + (i % 2) * colW, cy = oy + specY + Math.floor(i / 2) * rowH;
-    return `<text x="${cx}" y="${cy}" class="mono" style="font-size:12px;letter-spacing:1.2px;fill:${t.fg3}">${esc(k.toUpperCase())}</text>
-<text x="${cx + 74}" y="${cy}" class="mono" style="font-size:13px;fill:${t.fg2}">${esc(v)}</text>`;
-  }).join("\n");
+  // Left column: label, name, role — centred vertically against the card.
+  const top = 84, roleY = 46;                        // label 84px above name baseline; role 46px below
+  const oy = Math.round((H - (top + roleY)) / 2) + top + 6;
 
   const body = `${card(W, H, t, 20)}
 <defs>
@@ -178,11 +169,8 @@ ${dots(px, H, t, "h")}
 </g>
 <circle cx="${X + 4}" cy="${oy - 80}" r="4" fill="${t.accent}"/>
 <text x="${X + 16}" y="${oy - 76}" class="label">~/swadesh  ·  bengaluru, in</text>
-<text x="${X - 2}" y="${oy + nameY}" style="font-size:58px;font-weight:600;letter-spacing:-2px">${esc(PERSON.name)}</text>
-<text x="${X}" y="${oy + roleY}" class="mono" style="font-size:14px;letter-spacing:3px;fill:${t.accent}">${esc(PERSON.role)}</text>
-<text x="${X}" y="${oy + tagY}" style="font-size:19px;fill:${t.fg2}">${esc(PERSON.tagline)}</text>
-<line x1="${X}" y1="${oy + ruleY}" x2="${X + colW * 2 - 40}" y2="${oy + ruleY}" stroke="${t.border}"/>
-${spec}
+<text x="${X - 2}" y="${oy}" style="font-size:64px;font-weight:600;letter-spacing:-2px">${esc(PERSON.name)}</text>
+<text x="${X}" y="${oy + roleY}" class="mono" style="font-size:15px;letter-spacing:3.2px;fill:${t.accent}">${esc(PERSON.role)}</text>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="20" fill="none" stroke="${t.border}"/>`;
   return svg(W, H, t, body, `${PERSON.name} — Backend, DevOps and AI engineer`);
 }
