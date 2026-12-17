@@ -9,24 +9,18 @@
 <a href="https://leetcode.com/u/swadesh072/" target="_blank" rel="noreferrer"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="LeetCode: swadesh072" height="30" width="40" /></a>
 </p>
 
-<p align="center">
-  <a href="https://www.swadesh.dev/"><b>Portfolio</b></a> ·
-  <a href="https://www.swadesh.dev/resume"><b>Resume</b></a> ·
-  <a href="https://www.linkedin.com/in/swadeshchatterjee/"><b>Hire me</b></a>
-</p>
 
 ---
 
 ### 🙋 About me
 
-- 👨‍💻 All of my projects are available at **[swadesh.dev](https://www.swadesh.dev/)**
+- 👨‍💻 All of my projects are on **[swadesh.dev](https://www.swadesh.dev/)** — resume at **[swadesh.dev/resume](https://www.swadesh.dev/resume)**
 - ⚙️ I build products end to end — system design, APIs, data and the deploy
 - ☕ Most of my work is in **Java and Spring Boot**, with TypeScript wherever the browser is involved
 - 🤖 Building AI-backed services with **Spring AI** and RAG
 - 🌱 Currently learning **Go** and exploring **distributed systems**
 - 💼 Now: freelance software engineer · Before: web development intern at **CodSoft**, Spring Boot + Kafka backend simulation at **Forage**
 - 🎓 B.Tech in Computer Engineering — Lovely Professional University (2024)
-- 📫 Reach me on **[LinkedIn](https://www.linkedin.com/in/swadeshchatterjee/)** or **[X](https://x.com/Swadesh072)**
 
 ---
 
@@ -70,9 +64,7 @@
 ### 📊 GitHub stats
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/stats-light.svg"><img src="assets/stats/stats.svg" width="49%" alt="GitHub stats: contributions, streaks and public repositories"></picture>
-  <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/languages-light.svg"><img src="assets/stats/languages.svg" width="49%" alt="Languages by code size across public repositories"></picture>
-  <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/activity-light.svg"><img src="assets/stats/activity.svg" width="99%" alt="Weekly contributions over the last year, as a line graph"></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/overview-light.svg"><img src="assets/stats/overview.svg" width="100%" alt="GitHub overview: contributions, commits, public repositories, streaks and languages by code size"></picture>
 </p>
 
 ---

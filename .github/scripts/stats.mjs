@@ -88,88 +88,44 @@ export function summarize(user, today = new Date()) {
 // ---------------------------------------------------------------- svg
 const fmt = n => n.toLocaleString("en-US");
 
-export function statsSvg(s, t) {
-  const W = 600, H = 320, X = 36;
+export function overviewSvg(s, t) {
+  // One card: key numbers on the left, language split on the right.
+  const W = 1200, H = 340, X = 44, MID = 560;
   const cells = [
     ["CONTRIBUTIONS", fmt(s.total), "last 12 months"],
-    ["PUBLIC REPOS", fmt(s.repos), `${fmt(s.commits)} commits · ${fmt(s.prs)} PRs`],
-    ["CURRENT STREAK", `${s.current}`, s.current === 1 ? "day" : "days"],
-    ["LONGEST STREAK", `${s.longest}`, s.longest === 1 ? "day" : "days"],
+    ["COMMITS", fmt(s.commits), `${fmt(s.prs)} pull requests`],
+    ["PUBLIC REPOS", fmt(s.repos), "owned, non-fork"],
+    ["LONGEST STREAK", `${s.longest}`, `current · ${s.current} ${s.current === 1 ? "day" : "days"}`],
   ];
-  const body = cells.map(([label, val, sub], i) => {
-    const x = X + (i % 2) * 270, y = 92 + Math.floor(i / 2) * 112;
+  const nums = cells.map(([label, val, sub], i) => {
+    const x = X + (i % 2) * 250, y = 112 + Math.floor(i / 2) * 118;
     return `<text x="${x}" y="${y}" class="label">${label}</text>
-<text x="${x}" y="${y + 48}" style="font-size:42px;font-weight:600;letter-spacing:-1.2px">${esc(val)}</text>
-<text x="${x}" y="${y + 74}" class="mono" style="font-size:14px;fill:${t.fg3}">${esc(sub)}</text>`;
+<text x="${x}" y="${y + 50}" style="font-size:44px;font-weight:600;letter-spacing:-1.4px">${esc(val)}</text>
+<text x="${x}" y="${y + 76}" class="mono" style="font-size:14px;fill:${t.fg3}">${esc(sub)}</text>`;
   }).join("\n");
-  const head = `<text x="${X}" y="50" class="label" style="fill:${t.accent}">GITHUB · ${esc(LOGIN.toUpperCase())}</text>
-<line x1="${X}" y1="${92 + 92}" x2="${W - X}" y2="${92 + 92}" stroke="${t.grid}"/>`;
-  return svg(W, H, t, card(W, H, t, 16) + head + body,
-    `GitHub stats: ${s.total} contributions in the last year, current streak ${s.current} days, longest streak ${s.longest} days, ${s.repos} public repositories`);
-}
 
-export function langsSvg(s, t) {
-  const W = 600, H = 320, X = 36, BW = W - X * 2;
-  const colors = [t.accent, t.fg, t.fg2, t.fg3, t.scale[2], t.border];
-  let x = X, bar = "";
+  const LX = MID + 48, BW = W - LX - X;
+  const colors = [t.accent, t.fg, t.fg2, t.fg3, t.scale[2], t.scale[1]];
+  let x = LX, bar = "";
   s.langs.forEach((l, i) => {
-    const w = Math.max(2, (l.pct / 100) * BW - 3);
-    bar += `<rect x="${x}" y="78" width="${w}" height="10" rx="2" fill="${colors[i % colors.length]}"/>`;
+    const w = Math.max(3, (l.pct / 100) * BW - 4);
+    bar += `<rect x="${x.toFixed(1)}" y="104" width="${w.toFixed(1)}" height="12" rx="3" fill="${colors[i % colors.length]}"/>`;
     x += (l.pct / 100) * BW;
   });
   const legend = s.langs.map((l, i) => {
-    const lx = X + (i % 2) * 270, ly = 136 + Math.floor(i / 2) * 52;
-    return `<rect x="${lx}" y="${ly - 10}" width="10" height="10" rx="2" fill="${colors[i % colors.length]}"/>
-<text x="${lx + 22}" y="${ly}" style="font-size:17px;font-weight:500">${esc(l.name)}</text>
-<text x="${lx + 240}" y="${ly}" class="mono" text-anchor="end" style="font-size:14px;fill:${t.fg3}">${l.pct.toFixed(1)}%</text>`;
+    const lx = LX + (i % 2) * (BW / 2 + 12), ly = 168 + Math.floor(i / 2) * 52;
+    return `<rect x="${lx}" y="${ly - 11}" width="11" height="11" rx="2.5" fill="${colors[i % colors.length]}"/>
+<text x="${lx + 24}" y="${ly}" style="font-size:18px;font-weight:500">${esc(l.name)}</text>
+<text x="${lx + BW / 2 - 36}" y="${ly}" class="mono" text-anchor="end" style="font-size:15px;fill:${t.fg3}">${l.pct.toFixed(1)}%</text>`;
   }).join("\n");
-  const head = `<text x="${X}" y="50" class="label" style="fill:${t.accent}">LANGUAGES · BY CODE SIZE</text>`;
-  return svg(W, H, t, card(W, H, t, 16) + head + bar + legend,
-    "Languages by code size: " + s.langs.map(l => `${l.name} ${l.pct.toFixed(1)}%`).join(", "));
-}
 
-export function activitySvg(s, t) {
-  // Weekly contributions as a smooth area chart (the calendar already appears on the GitHub profile).
-  const W = 1200, H = 360, L = 72, R = 36, T = 96, B = 64;
-  const weeks = s.weeks.map(w => ({ date: w.contributionDays[0].date, n: w.contributionDays.reduce((a, d) => a + d.contributionCount, 0) }));
-  const max = Math.max(...weeks.map(w => w.n), 1);
-  const step = max <= 20 ? 5 : max <= 50 ? 10 : max <= 100 ? 25 : max <= 200 ? 50 : 100;
-  const top = Math.ceil(max / step) * step;
-  const cw = W - L - R, ch = H - T - B;
-  const pts = weeks.map((w, i) => [L + (i / (weeks.length - 1)) * cw, T + ch - (w.n / top) * ch]);
-  // Catmull-Rom → cubic Bézier, clamped so the curve never dips below zero.
-  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    const c = (v) => Math.min(T + ch, v);
-    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${c(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)}, ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${c(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-  }
-  const area = `${d} L${pts.at(-1)[0].toFixed(1)} ${T + ch} L${pts[0][0].toFixed(1)} ${T + ch} Z`;
-  let grid = "";
-  for (let v = 0; v <= top; v += step) {
-    const y = T + ch - (v / top) * ch;
-    grid += `<line x1="${L}" y1="${y.toFixed(1)}" x2="${W - R}" y2="${y.toFixed(1)}" stroke="${t.grid}"${v ? ` stroke-dasharray="3 5"` : ""}/><text x="${L - 14}" y="${(y + 4).toFixed(1)}" class="label" text-anchor="end">${v}</text>`;
-  }
-  let months = "", last = -1;
-  weeks.forEach((w, i) => {
-    const m = new Date(w.date + "T00:00:00Z").getUTCMonth();
-    if (m !== last && i < weeks.length - 2 && i > 0) { months += `<text x="${pts[i][0].toFixed(1)}" y="${H - B + 28}" class="label" text-anchor="middle">${"JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ")[m]}</text>`; }
-    last = m;
-  });
-  const peak = weeks.reduce((a, w, i) => (w.n > weeks[a].n ? i : a), 0);
-  const [px, py] = pts[peak];
-  const peakLabel = `peak · ${weeks[peak].n}/wk`;
-  const anchor = px > W - 200 ? "end" : "start";
-  const marks = `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${t.bg}" stroke="${t.accent}" stroke-width="2.5"/>
-<text x="${(px + (anchor === "end" ? -12 : 12)).toFixed(1)}" y="${(py - 10).toFixed(1)}" class="mono" text-anchor="${anchor}" style="font-size:13px;fill:${t.fg2}">${peakLabel}</text>
-<circle cx="${pts.at(-1)[0].toFixed(1)}" cy="${pts.at(-1)[1].toFixed(1)}" r="4" fill="${t.accent}"/>`;
-  const avg = (s.total / weeks.length).toFixed(1);
-  const head = `<text x="36" y="50" class="label" style="fill:${t.accent}">CONTRIBUTIONS PER WEEK · LAST 12 MONTHS</text>
-<text x="${W - 36}" y="50" class="mono" text-anchor="end" style="font-size:14px;fill:${t.fg3}"><tspan style="fill:${t.fg};font-weight:500">${fmt(s.total)}</tspan> total · <tspan style="fill:${t.fg};font-weight:500">${avg}</tspan> avg/wk</text>`;
-  const defs = `<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.accent}" stop-opacity=".28"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient></defs>`;
-  return svg(W, H, t, card(W, H, t, 20) + defs + head + grid + months +
-    `<path d="${area}" fill="url(#ag)"/><path d="${d}" fill="none" stroke="${t.accent}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` + marks,
-    `Weekly contributions over the last year: ${s.total} total, peak ${weeks[peak].n} in one week`);
+  const head = `<text x="${X}" y="60" class="label" style="fill:${t.accent}">GITHUB · LAST 12 MONTHS</text>
+<text x="${LX}" y="60" class="label" style="fill:${t.accent}">LANGUAGES · BY CODE SIZE</text>
+<line x1="${MID}" y1="44" x2="${MID}" y2="${H - 44}" stroke="${t.border}"/>
+<line x1="${X}" y1="${112 + 96}" x2="${MID - 48}" y2="${112 + 96}" stroke="${t.grid}"/>`;
+  return svg(W, H, t, card(W, H, t, 20) + head + nums + bar + legend,
+    `GitHub overview: ${s.total} contributions and ${s.commits} commits in the last year, ${s.repos} public repositories, longest streak ${s.longest} days. Languages: ` +
+    s.langs.map(l => `${l.name} ${l.pct.toFixed(1)}%`).join(", "));
 }
 
 export function placeholder(w, h, label, t) {
@@ -180,13 +136,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(OUT, { recursive: true });
   const write = (name, fn) => { for (const [mode, t] of Object.entries(THEMES)) writeFileSync(join(OUT, `${name}${mode === "dark" ? "" : "-light"}.svg`), fn(t)); };
   if (process.argv.includes("--placeholders")) {
-    write("stats", t => placeholder(600, 320, "SYNCING WITH GITHUB", t));
-    write("languages", t => placeholder(600, 320, "SYNCING WITH GITHUB", t));
+    write("overview", t => placeholder(1200, 340, "SYNCING WITH GITHUB", t));
   } else {
     const s = summarize(await load());
-    write("stats", t => statsSvg(s, t));
-    write("languages", t => langsSvg(s, t));
-    write("activity", t => activitySvg(s, t));
+    write("overview", t => overviewSvg(s, t));
     console.log(`ok: ${s.total} contributions, streak ${s.current}/${s.longest}, ${s.repos} repos, langs ${s.langs.map(l => l.name).join(",")}`);
   }
 }
