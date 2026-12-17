@@ -15,13 +15,13 @@ const ICONS = JSON.parse(readFileSync(join(here, "icons.json"), "utf8"));
 // ================================================================ CONTENT
 const PERSON = {
   name: "Swadesh Chatterjee",
-  role: "BACKEND ENGINEER",
-  tagline: "Building systems that matter.",
+  role: "BACKEND · DEVOPS · AI ENGINEER",
+  tagline: "Full stack when the product needs it.",
   spec: [
-    ["focus", "backend · ai systems"],
-    ["stack", "java · spring boot · spring ai"],
-    ["data", "postgresql · redis · kafka"],
-    ["infra", "docker · aws · linux"],
+    ["backend", "java · spring boot · kafka"],
+    ["devops", "docker · kubernetes · aws"],
+    ["ai", "spring ai · rag · agents"],
+    ["web", "next.js · react · typescript"],
     ["now", "freelance · learning go"],
   ],
 };
@@ -106,7 +106,7 @@ function header(t) {
   const spec = PERSON.spec.map(([k, v], i) => {
     const y = 112 + i * 38;
     return `<text x="${sx}" y="${y}" class="mono" style="font-size:16px;fill:${t.fg3}">${esc(k)}</text>
-<text x="${sx + 84}" y="${y}" class="mono" style="font-size:16px;fill:${t.fg2}">${esc(v)}</text>`;
+<text x="${sx + 96}" y="${y}" class="mono" style="font-size:16px;fill:${t.fg2}">${esc(v)}</text>`;
   }).join("\n");
   const body = `${card(W, H, t, 20)}
 <defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath></defs><g clip-path="url(#hc)">${dots(W, H, t, "h")}</g>

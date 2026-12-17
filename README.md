@@ -1,23 +1,23 @@
-<h1 align="center">Hi 👋, I'm Swadesh Chatterjee</h1>
-<h3 align="center">Fullstack Developer — building systems that matter</h3>
-
 <p align="center">
-<a href="https://www.swadesh.dev/" target="_blank" rel="noreferrer"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/rss.svg" alt="Portfolio: swadesh.dev" height="30" width="40" /></a>
-<a href="https://github.com/swadesh-231" target="_blank" rel="noreferrer"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg" alt="GitHub: swadesh-231" height="30" width="40" /></a>
-<a href="https://www.linkedin.com/in/swadeshchatterjee/" target="_blank" rel="noreferrer"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="LinkedIn: swadeshchatterjee" height="30" width="40" /></a>
-<a href="https://x.com/Swadesh072" target="_blank" rel="noreferrer"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/twitter.svg" alt="X: @Swadesh072" height="30" width="40" /></a>
-<a href="https://leetcode.com/u/swadesh072/" target="_blank" rel="noreferrer"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="LeetCode: swadesh072" height="30" width="40" /></a>
+  <picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/header-light.svg"><img src="assets/brand/header.svg" width="100%" alt="Swadesh Chatterjee — Backend, DevOps and AI engineer. Full stack when the product needs it."></picture>
 </p>
 
+<p align="center">
+  <a href="https://www.swadesh.dev/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-portfolio-light.svg"><img src="assets/brand/link-portfolio.svg" height="36" alt="Portfolio: swadesh.dev"></picture></a>
+  <a href="https://www.linkedin.com/in/swadeshchatterjee/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-linkedin-light.svg"><img src="assets/brand/link-linkedin.svg" height="36" alt="LinkedIn"></picture></a>
+  <a href="https://x.com/Swadesh072"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-x-light.svg"><img src="assets/brand/link-x.svg" height="36" alt="X: @Swadesh072"></picture></a>
+  <a href="https://leetcode.com/u/swadesh072/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-leetcode-light.svg"><img src="assets/brand/link-leetcode.svg" height="36" alt="LeetCode"></picture></a>
+  <a href="https://www.swadesh.dev/resume"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-resume-light.svg"><img src="assets/brand/link-resume.svg" height="36" alt="Resume"></picture></a>
+</p>
 
 ---
 
 ### 🙋 About me
 
-- 👨‍💻 All of my projects are on **[swadesh.dev](https://www.swadesh.dev/)** — resume at **[swadesh.dev/resume](https://www.swadesh.dev/resume)**
-- ⚙️ I build products end to end — system design, APIs, data and the deploy
-- ☕ Most of my work is in **Java and Spring Boot**, with TypeScript wherever the browser is involved
-- 🤖 Building AI-backed services with **Spring AI** and RAG
+- ⚙️ **Backend first** — Java and Spring Boot services, REST APIs, auth, and event-driven systems with Kafka
+- 🚢 **DevOps** — containerised with Docker, orchestrated on Kubernetes, shipped through Jenkins and GitHub Actions to AWS and Linux
+- 🤖 **AI** — LLM-backed services with Spring AI, RAG pipelines and agent workflows
+- 🧩 **Full stack when needed** — Next.js, React and TypeScript on the front end
 - 🌱 Currently learning **Go** and exploring **distributed systems**
 - 💼 Now: freelance software engineer · Before: web development intern at **CodSoft**, Spring Boot + Kafka backend simulation at **Forage**
 - 🎓 B.Tech in Computer Engineering — Lovely Professional University (2024)
