@@ -1,75 +1,62 @@
 <!--
-  Profile README for swadesh-231. Artwork and type live in /assets.
-  Stats in /assets/stats are regenerated daily by .github/workflows/profile-stats.yml.
+  Profile README for swadesh-231.
+  assets/brand  ← node .github/scripts/brand.mjs   (edit content at the top of that file)
+  assets/stats  ← .github/workflows/profile-stats.yml, regenerated daily
 -->
 
 <p align="center">
-  <img src="assets/krishna-art.jpg" width="100%"
-       alt="Crayon illustration of Krishna playing the flute before a golden aura, with a Kurukshetra chariot on the horizon.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/header.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/header-light.svg"><img src="assets/brand/header.svg" width="100%" alt="Swadesh Chatterjee — Backend Engineer. Building systems that matter."></picture>
+</p>
+
+<p align="center">
+  <a href="https://www.swadesh.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/link-portfolio.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-portfolio-light.svg"><img src="assets/brand/link-portfolio.svg" height="40" alt="Portfolio: swadesh.dev"></picture></a>
+  <a href="https://www.linkedin.com/in/swadeshchatterjee"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/link-linkedin.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-linkedin-light.svg"><img src="assets/brand/link-linkedin.svg" height="40" alt="LinkedIn"></picture></a>
+  <a href="https://x.com/Swadesh072"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/link-x.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-x-light.svg"><img src="assets/brand/link-x.svg" height="40" alt="X: @Swadesh072"></picture></a>
+  <a href="https://leetcode.com/u/swadesh072/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/link-leetcode.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-leetcode-light.svg"><img src="assets/brand/link-leetcode.svg" height="40" alt="LeetCode"></picture></a>
+  <a href="https://www.swadesh.dev/resume"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/link-resume.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/link-resume-light.svg"><img src="assets/brand/link-resume.svg" height="40" alt="Resume"></picture></a>
 </p>
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-about.png">
-  <img src="assets/sec-about-light.png" width="100%" alt="01 About">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/sec-about.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/sec-about-light.svg"><img src="assets/brand/sec-about.svg" width="100%" alt="01 About"></picture>
+
+I build products end to end — system design, APIs, data and the deploy. Most of my work is in **Java and Spring Boot**, with TypeScript wherever the browser is involved. Currently learning Go, exploring distributed systems, and spending more time in open source.
+
+**Now** &nbsp;Freelance software engineer<br>
+**Before** &nbsp;Web development intern at CodSoft · Spring Boot + Kafka backend simulation at Forage<br>
+**Studied** &nbsp;B.Tech, Computer Engineering — Lovely Professional University, 2024
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/sec-selected-work.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/sec-selected-work-light.svg"><img src="assets/brand/sec-selected-work.svg" width="100%" alt="02 Selected work"></picture>
 
 <p align="center">
-  <img src="assets/about-panel.png" width="100%"
-       alt="Swadesh Chatterjee. Backend Engineer, Building Systems That Matter. I build products end to end: system design, APIs, data and the deploy. Most of my work is in Java and Spring Boot, with TypeScript wherever the browser is involved. Currently learning Go, exploring distributed systems, and spending more time in open source. Now: freelance software engineer. Before: web development intern at CodSoft; Spring Boot and Kafka backend simulation at Forage. Studied: B.Tech in Computer Engineering, Lovely Professional University, 2024.">
+  <a href="https://github.com/swadesh-231/DevForge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/project-devforge.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/project-devforge-light.svg"><img src="assets/brand/project-devforge.svg" width="49%" alt="DevForge — Spring Boot backend for an AI app builder. Opens the repository."></picture></a>
+  <a href="https://github.com/swadesh-231/CompileHub"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/project-compilehub.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/project-compilehub-light.svg"><img src="assets/brand/project-compilehub.svg" width="49%" alt="CompileHub — self-hosted, Judge0-compatible code execution engine. Opens the repository."></picture></a>
+  <a href="https://github.com/swadesh-231/zivo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/project-zivo.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/project-zivo-light.svg"><img src="assets/brand/project-zivo.svg" width="49%" alt="Zivo — turns a one-line idea into a six-screen mobile app design. Opens the repository."></picture></a>
+  <a href="https://github.com/swadesh-231/flux"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/project-flux.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/project-flux-light.svg"><img src="assets/brand/project-flux.svg" width="49%" alt="Flux — agentic app builder. Opens the repository."></picture></a>
+  <a href="https://mergelens.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/project-mergelens.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/project-mergelens-light.svg"><img src="assets/brand/project-mergelens.svg" width="49%" alt="MergeLens — AI code reviewer for GitHub pull requests. Opens the live site."></picture></a>
+  <a href="https://postzen.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/project-postzen.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/project-postzen-light.svg"><img src="assets/brand/project-postzen.svg" width="49%" alt="Postzen — social media scheduler. Opens the live site."></picture></a>
 </p>
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-arsenal.png">
-  <img src="assets/sec-arsenal-light.png" width="100%" alt="02 Technical Arsenal">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/sec-stack.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/sec-stack-light.svg"><img src="assets/brand/sec-stack.svg" width="100%" alt="03 Stack"></picture>
 
 <p align="center">
-  <img src="assets/arsenal.png" width="100%"
-       alt="Languages: Java, TypeScript, JavaScript, SQL, Go (learning). Backend: Spring Boot, Spring Security, Spring AI, Hibernate/JPA, Node.js, Express, Bun, Kafka. Databases: PostgreSQL, MySQL, MongoDB, Redis, Drizzle ORM, Prisma. Cloud and DevOps: Docker, Kubernetes, Jenkins, AWS, Linux, Vercel. Tools: Git, Gradle, Maven, IntelliJ IDEA, Postman, Turborepo. Also: React, Next.js, Tailwind CSS, shadcn/ui, TanStack Query, MapStruct, JUnit.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/stack.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/stack-light.svg"><img src="assets/brand/stack.svg" width="100%" alt="Tech stack. Languages: Java, TypeScript, JavaScript, Go (learning). Backend: Spring Boot, Spring Security, Spring AI, Hibernate, Kafka, Node.js. Data: PostgreSQL, Redis, MySQL, MongoDB, Prisma, Drizzle. Infra: Docker, Kubernetes, AWS, Linux, Jenkins, GitHub Actions. Frontend: Next.js, React, Tailwind, shadcn/ui."></picture>
 </p>
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-work.png">
-  <img src="assets/sec-work-light.png" width="100%" alt="03 Selected Work">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/sec-activity.svg"><source media="(prefers-color-scheme: light)" srcset="assets/brand/sec-activity-light.svg"><img src="assets/brand/sec-activity.svg" width="100%" alt="04 Activity"></picture>
 
 <p align="center">
-  <a href="https://github.com/swadesh-231/DevForge"><img src="assets/project-devforge.png" width="49%" alt="DevForge: backend for an AI app builder. Java 21, Spring Boot 4, Spring AI, PostgreSQL, JWT. Opens the repository."></a>
-  <a href="https://github.com/swadesh-231/zivo"><img src="assets/project-zivo.png" width="49%" alt="Zivo: turns a one-line idea into a six-screen mobile app design using agents and an E2B sandbox. Opens the repository."></a>
-  <a href="https://mergelens.vercel.app"><img src="assets/project-mergelens.png" width="49%" alt="MergeLens: AI code reviewer for GitHub pull requests. Opens the live site."></a>
-  <a href="https://postzen.vercel.app"><img src="assets/project-postzen.png" width="49%" alt="Postzen: social media scheduler for X, LinkedIn, Instagram, Facebook and Threads. Opens the live site."></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats/stats.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stats/stats-light.svg"><img src="assets/stats/stats.svg" width="49%" alt="GitHub stats: contributions, streaks and public repositories"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats/languages.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stats/languages-light.svg"><img src="assets/stats/languages.svg" width="49%" alt="Languages by code size across public repositories"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats/activity.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stats/activity-light.svg"><img src="assets/stats/activity.svg" width="100%" alt="Contribution calendar for the last year"></picture>
 </p>
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-activity.png">
-  <img src="assets/sec-activity-light.png" width="100%" alt="04 GitHub Activity">
-</picture>
-
-<p align="center">
-  <img src="assets/stats/stats.svg" width="49%" alt="GitHub stats: contributions, current and longest streak, public repositories">
-  <img src="assets/stats/languages.svg" width="49%" alt="Languages by code size across public repositories">
-  <img src="assets/stats/activity.svg" width="99%" alt="Contribution calendar for the last year, drawn as a mosaic">
-</p>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-connect.png">
-  <img src="assets/sec-connect-light.png" width="100%" alt="05 Connect">
-</picture>
-
-<p align="center">
-  <a href="https://www.swadesh.dev"><img src="assets/link-portfolio.png" width="32%" alt="Portfolio: swadesh.dev"></a>
-  <a href="https://www.linkedin.com/in/swadeshchatterjee"><img src="assets/link-linkedin.png" width="32%" alt="LinkedIn: swadeshchatterjee"></a>
-  <a href="https://x.com/Swadesh072"><img src="assets/link-x.png" width="32%" alt="X: @Swadesh072"></a>
-  <a href="https://leetcode.com/u/swadesh072/"><img src="assets/link-leetcode.png" width="32%" alt="LeetCode: swadesh072"></a>
-  <a href="https://www.swadesh.dev/resume"><img src="assets/link-resume.png" width="32%" alt="Resume: swadesh.dev/resume"></a>
-</p>
+<p align="center"><sub>Open to backend roles and freelance work — the fastest way to reach me is <a href="https://www.linkedin.com/in/swadeshchatterjee">LinkedIn</a>.</sub></p>

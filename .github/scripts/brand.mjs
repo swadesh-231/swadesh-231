@@ -1,0 +1,206 @@
+// Renders the static brand SVGs for the profile README (header, section labels,
+// link buttons, project cards, stack grid) in dark and light variants.
+// Zero dependencies (Node 20+). Usage: node .github/scripts/brand.mjs [--out assets/brand]
+// Edit the CONTENT block below, then re-run.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { THEMES, svg, card, wrap, measure, esc } from "./theme.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };
+const OUT = arg("--out", "assets/brand");
+const ICONS = JSON.parse(readFileSync(join(here, "icons.json"), "utf8"));
+
+// ================================================================ CONTENT
+const PERSON = {
+  name: "Swadesh Chatterjee",
+  role: "BACKEND ENGINEER",
+  tagline: "Building systems that matter.",
+  spec: [
+    ["focus", "backend · ai systems"],
+    ["stack", "java · spring boot · spring ai"],
+    ["data", "postgresql · redis · kafka"],
+    ["infra", "docker · aws · linux"],
+    ["now", "freelance · learning go"],
+  ],
+};
+
+const SECTIONS = [["01", "ABOUT"], ["02", "SELECTED WORK"], ["03", "STACK"], ["04", "ACTIVITY"]];
+
+const LINKS = [
+  { id: "portfolio", label: "swadesh.dev", icon: "globe" },
+  { id: "linkedin", label: "LinkedIn", icon: "linkedin" },
+  { id: "x", label: "@Swadesh072", icon: "x" },
+  { id: "leetcode", label: "LeetCode", icon: "leetcode" },
+  { id: "resume", label: "Resume", icon: "doc" },
+];
+
+export const PROJECTS = [
+  { id: "devforge", name: "DevForge", kind: "BACKEND · AI", cta: "SOURCE",
+    desc: "Backend for an AI app builder. Users chat with an LLM that generates and edits project files, streamed back to the client over SSE.",
+    tags: ["Java 21", "Spring Boot 4", "Spring AI", "PostgreSQL", "JWT"] },
+  { id: "compilehub", name: "CompileHub", kind: "INFRA", cta: "SOURCE",
+    desc: "Self-hosted, Judge0-compatible code execution engine. Runs untrusted code in Firecracker microVMs or Docker, queued through Redis.",
+    tags: ["Node.js", "BullMQ", "Redis", "Docker", "Firecracker", "Prometheus"] },
+  { id: "zivo", name: "Zivo", kind: "AI AGENTS", cta: "SOURCE",
+    desc: "Turns a one-line idea into a six-screen mobile app design. One agent commits to a direction; a second designs inside an E2B sandbox.",
+    tags: ["Next.js", "Inngest AgentKit", "E2B", "Drizzle", "Neon"] },
+  { id: "flux", name: "Flux", kind: "AI · FULL STACK", cta: "SOURCE",
+    desc: "Agentic app builder. Describe an app in a sentence; Flux plans it, writes the code, renders a live preview and hands you the source.",
+    tags: ["Next.js 16", "Prisma 7", "Clerk", "Sandpack", "Gemini"] },
+  { id: "mergelens", name: "MergeLens", kind: "DEVTOOLS · AI", cta: "LIVE",
+    desc: "AI code reviewer for GitHub pull requests. Sign in with GitHub, connect a repo, and get review comments on every PR.",
+    tags: ["Next.js", "TypeScript", "Drizzle", "Neon Postgres", "Better Auth"] },
+  { id: "postzen", name: "Postzen", kind: "SAAS", cta: "LIVE",
+    desc: "Social media scheduler for X, LinkedIn, Instagram, Facebook and Threads, with AI-assisted drafting and background publishing.",
+    tags: ["Next.js 16", "Drizzle", "PostgreSQL", "Inngest", "Vercel AI SDK"] },
+];
+
+const STACK = [
+  ["LANGUAGES", [["java", "Java"], ["typescript", "TypeScript"], ["javascript", "JavaScript"], ["go", "Go", "learning"]]],
+  ["BACKEND", [["springboot", "Spring Boot"], ["springsecurity", "Spring Security"], ["spring", "Spring AI"], ["hibernate", "Hibernate"], ["kafka", "Kafka"], ["nodejs", "Node.js"]]],
+  ["DATA", [["postgresql", "PostgreSQL"], ["redis", "Redis"], ["mysql", "MySQL"], ["mongodb", "MongoDB"], ["prisma", "Prisma"], ["drizzle", "Drizzle"]]],
+  ["INFRA", [["docker", "Docker"], ["kubernetes", "Kubernetes"], ["aws", "AWS"], ["linux", "Linux"], ["jenkins", "Jenkins"], ["githubactions", "Actions"]]],
+  ["FRONTEND", [["nextjs", "Next.js"], ["react", "React"], ["tailwind", "Tailwind"], ["shadcn", "shadcn/ui"]]],
+];
+
+// ================================================================ glyphs
+// Draws a 24x24 glyph at (x,y) scaled to `size`.
+function glyph(name, x, y, size, color) {
+  const s = size / 24;
+  const g = (inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+  if (ICONS[name]) return g(`<path d="${ICONS[name].path}" fill="${color}"/>`);
+  const stroke = `fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  switch (name) {
+    case "globe": return g(`<circle cx="12" cy="12" r="9.5" ${stroke}/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" ${stroke}/>`);
+    case "doc": return g(`<path d="M14 2.5H6.5a1.5 1.5 0 0 0-1.5 1.5v16a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V7.5z" ${stroke}/><path d="M14 2.5v5h5M8.5 13h7M8.5 17h5" ${stroke}/>`);
+    case "linkedin": return g(`<rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="${color}"/><text x="12" y="17.6" text-anchor="middle" style="font-weight:600;font-size:14px;fill:var(--inv)">in</text>`);
+    case "aws": return g(`<text x="12" y="16" text-anchor="middle" class="mono" style="font-weight:500;font-size:10.5px;fill:${color}">aws</text><path d="M4 18.5c5 3 11 3 16 0" ${stroke}/>`);
+    default: return "";
+  }
+}
+
+// Monogram: rounded square, lowercase "sc", accent cursor block.
+function logo(x, y, size, t) {
+  const s = size / 64;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+<rect width="64" height="64" rx="16" fill="${t.fg}"/>
+<text x="11" y="41" class="mono" style="font-weight:500;font-size:25px;fill:${t.bg};letter-spacing:-0.5px">sc</text>
+<rect x="44" y="23" width="6" height="20" rx="1.5" fill="${t.accent}"/>
+</g>`;
+}
+
+// Faint dot grid, fading out toward the bottom-left.
+function dots(w, h, t, id) {
+  return `<defs><pattern id="d${id}" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="${t.border}"/></pattern>
+<radialGradient id="f${id}" cx="88%" cy="10%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="m${id}"><rect width="${w}" height="${h}" fill="url(#f${id})"/></mask></defs>
+<rect width="${w}" height="${h}" fill="url(#d${id})" mask="url(#m${id})"/>`;
+}
+
+// ================================================================ renderers
+function header(t) {
+  const W = 1200, H = 340;
+  const sx = 760;
+  const spec = PERSON.spec.map(([k, v], i) => {
+    const y = 112 + i * 38;
+    return `<text x="${sx}" y="${y}" class="mono" style="font-size:16px;fill:${t.fg3}">${esc(k)}</text>
+<text x="${sx + 84}" y="${y}" class="mono" style="font-size:16px;fill:${t.fg2}">${esc(v)}</text>`;
+  }).join("\n");
+  const body = `${card(W, H, t, 20)}
+<defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath></defs><g clip-path="url(#hc)">${dots(W, H, t, "h")}</g>
+${logo(64, 64, 64, t)}
+<text x="64" y="190" style="font-size:54px;font-weight:600;letter-spacing:-1.6px">${esc(PERSON.name)}</text>
+<rect x="64" y="222" width="8" height="8" rx="1" fill="${t.accent}"/>
+<text x="82" y="230" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
+<text x="64" y="276" style="font-size:22px;fill:${t.fg2}">${esc(PERSON.tagline)}</text>
+<line x1="${sx - 40}" y1="72" x2="${sx - 40}" y2="${H - 72}" stroke="${t.border}"/>
+<text x="${sx}" y="76" class="label">~/swadesh  $ cat profile.yml</text>
+${spec}`;
+  return svg(W, H, t, body, `${PERSON.name} — Backend Engineer. ${PERSON.tagline}`);
+}
+
+function section(t, [num, title]) {
+  const W = 1200, H = 56;
+  const end = 64 + measure(title, 18, "mono") + title.length * 2.4 + 24;
+  const body = `<text x="0" y="34" class="mono" style="font-size:18px;fill:${t.accent}">${num}</text>
+<text x="64" y="34" class="mono" style="font-size:18px;letter-spacing:2.4px;fill:${t.fg2}">${esc(title)}</text>
+<line x1="${end}" y1="28.5" x2="${W}" y2="28.5" stroke="${t.border}"/>`;
+  return svg(W, H, t, body, `${num} ${title}`);
+}
+
+function linkButton(t, l) {
+  const H = 52, pad = 20, ic = 20;
+  const W = Math.ceil(pad + ic + 12 + measure(l.label, 17, 500) + 14 + 12 + pad);
+  const inv = `style="--inv:${t.bg}"`;
+  const ax = W - pad - 10;
+  const body = `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${(H - 1) / 2}" fill="${t.surface}" stroke="${t.border}"/>
+<g ${inv}>${glyph(l.icon, pad, (H - ic) / 2, ic, t.fg).replace("var(--inv)", t.bg)}</g>
+<text x="${pad + ic + 12}" y="${H / 2 + 6}" style="font-size:17px;font-weight:500">${esc(l.label)}</text>
+<path d="M${ax} ${H / 2 + 5} l10 -10 M${ax + 2} ${H / 2 - 5} h8 v8" fill="none" stroke="${t.fg3}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return svg(W, H, t, body, l.label);
+}
+
+function projectCard(t, p, i) {
+  const W = 600, H = 320, X = 36;
+  const lines = wrap(p.desc, 19, W - X * 2).slice(0, 3);
+  const desc = lines.map((ln, k) => `<text x="${X}" y="${150 + k * 29}" style="font-size:19px;fill:${t.fg2}">${esc(ln)}</text>`).join("\n");
+  // chips: one row; tags that would overflow are dropped (they stay in the alt text)
+  let cx = X, chips = "";
+  const y = H - 36 - 30;
+  for (const tag of p.tags) {
+    const w = measure(tag, 14, "mono") + 22;
+    if (cx + w > W - X) break;
+    chips += `<rect x="${cx}" y="${y}" width="${w}" height="30" rx="7" fill="${t.surface}" stroke="${t.border}"/>
+<text x="${cx + 11}" y="${y + 20}" class="mono" style="font-size:14px;fill:${t.fg2}">${esc(tag)}</text>`;
+    cx += w + 8;
+  }
+  const ctaW = measure(p.cta, 13, "mono") * 1.15;
+  const body = `${card(W, H, t, 16)}
+<text x="${X}" y="58" class="label" style="fill:${t.accent}">${String(i + 1).padStart(2, "0")}  ${esc(p.kind)}</text>
+<text x="${W - X - 16 - ctaW}" y="58" class="label">${p.cta}</text>
+<path d="M${W - X - 11} 59 l10 -10 M${W - X - 9} 49 h8 v8" fill="none" stroke="${t.fg3}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="${X}" y="108" style="font-size:32px;font-weight:600;letter-spacing:-0.8px">${esc(p.name)}</text>
+${desc}
+${chips}`;
+  return svg(W, H, t, body, `${p.name}: ${p.desc} Built with ${p.tags.join(", ")}.`);
+}
+
+function stack(t) {
+  const W = 1200, X = 48, LW = 170, rowH = 64, tileH = 46, gap = 10;
+  let y = 44, body = "";
+  for (const [label, items] of STACK) {
+    body += `<text x="${X}" y="${y + tileH / 2 + 5}" class="label">${label}</text>`;
+    let x = X + LW;
+    for (const [icon, name, note] of items) {
+      const nw = note ? measure(note, 12, "mono") + 26 : 0;
+      const w = 16 + 22 + 10 + measure(name, 16, 500) + 18 + nw;
+      body += `<rect x="${x}" y="${y}" width="${w}" height="${tileH}" rx="10" fill="${t.surface}" stroke="${t.border}"${note ? ` stroke-dasharray="4 4"` : ""}/>${note ? `<text x="${x + w - nw + 6}" y="${y + tileH / 2 + 4}" class="mono" style="font-size:12px;fill:${t.accent}">${note}</text>` : ""}
+${glyph(icon, x + 16, y + (tileH - 22) / 2, 22, t.fg).replace("var(--inv)", t.bg)}
+<text x="${x + 16 + 22 + 10}" y="${y + tileH / 2 + 6}" style="font-size:16px;font-weight:500">${esc(name)}</text>`;
+      x += w + gap;
+    }
+    y += rowH;
+  }
+  const H = y + 44 - (rowH - tileH);
+  const rules = STACK.slice(1).map((_, i) => `<line x1="${X}" y1="${44 + (i + 1) * rowH - (rowH - tileH) / 2}" x2="${W - X}" y2="${44 + (i + 1) * rowH - (rowH - tileH) / 2}" stroke="${t.grid}"/>`).join("");
+  return svg(W, H, t, `${card(W, H, t, 20)}${rules}${body}`,
+    "Tech stack. " + STACK.map(([l, it]) => `${l}: ${it.map((x) => x[1]).join(", ")}`).join(". "));
+}
+
+// ================================================================ main
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  mkdirSync(OUT, { recursive: true });
+  let n = 0;
+  const put = (name, s) => { writeFileSync(join(OUT, name), s); n++; };
+  for (const [mode, t] of Object.entries(THEMES)) {
+    const sfx = mode === "dark" ? "" : "-light";
+    put(`header${sfx}.svg`, header(t));
+    put(`stack${sfx}.svg`, stack(t));
+    SECTIONS.forEach((s) => put(`sec-${s[1].toLowerCase().replace(/\s+/g, "-")}${sfx}.svg`, section(t, s)));
+    LINKS.forEach((l) => put(`link-${l.id}${sfx}.svg`, linkButton(t, l)));
+    PROJECTS.forEach((p, i) => put(`project-${p.id}${sfx}.svg`, projectCard(t, p, i)));
+  }
+  console.log(`ok: ${n} files → ${OUT}`);
+}
