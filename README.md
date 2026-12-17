@@ -47,7 +47,7 @@
 
 ---
 
-### GitHub
+### GitHub activity
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/overview-light.svg"><img src="assets/stats/overview.svg" width="100%" alt="GitHub overview: contributions, commits, public repositories, streaks and languages by code size"></picture>

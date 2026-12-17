@@ -77,14 +77,14 @@ function hexLum(hex) {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
-function logo(name, x, y, size, t, mode) {
+export function logo(name, x, y, size, t, mode) {
   let src;
   try { src = readFileSync(join(LOGO_DIR, `${name}.svg`), "utf8"); } catch { return null; }
   const vb = (src.match(/viewBox="([^"]+)"/) || [, "0 0 128 128"])[1];
   let inner = src.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   const pre = `l${++logoSeq}_`;
   inner = inner.replace(/id="([^"]+)"/g, `id="${pre}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${pre}$1)`).replace(/(xlink:)?href="#([^"]+)"/g, `href="#${pre}$2"`);
-  if (mode === "dark") inner = inner.replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, (c) => (hexLum(c) < 0.12 ? t.fg : c));
+  if (mode === "dark") inner = inner.replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, (c) => (hexLum(c) < 0.2 ? t.fg : c));
   // Paths with no fill default to black.
   if (mode === "dark") inner = inner.replace(/<path(?![^>]*fill=)/g, `<path fill="${t.fg}"`);
   return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${vb}">${inner}</svg>`;
@@ -102,7 +102,7 @@ function mark(name, x, y, size, t, mode, color = t.fg) {
 }
 
 // Draws a 24x24 glyph at (x,y) scaled to `size`.
-function glyph(name, x, y, size, color) {
+export function glyph(name, x, y, size, color) {
   const s = size / 24;
   const g = (inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
   if (ICONS[name]) return g(`<path d="${ICONS[name].path}" fill="${color}"/>`);

@@ -3,7 +3,8 @@
 //   GITHUB_TOKEN=... node .github/scripts/stats.mjs [--login swadesh-231] [--out assets/stats]
 //   node .github/scripts/stats.mjs --mock data.json      (render from a saved GraphQL response)
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { THEMES, svg, card, esc } from "./theme.mjs";
+import { THEMES, svg, card, esc, measure } from "./theme.mjs";
+import { logo, glyph } from "./brand.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -88,42 +89,49 @@ export function summarize(user, today = new Date()) {
 // ---------------------------------------------------------------- svg
 const fmt = n => n.toLocaleString("en-US");
 
+const LANG_LOGO = { TypeScript: "typescript", Java: "java", JavaScript: "javascript", Python: "python", Shell: "bash", Go: "go", Kotlin: "kotlin" };
+
 export function overviewSvg(s, t) {
-  // One card: key numbers on the left, language split on the right.
-  const W = 1200, H = 340, X = 44, MID = 560;
+  // Left: headline numbers. Right: one row per language with its logo and a share bar.
+  const W = 1200, X = 44, MID = 540;
+  const langs = s.langs.filter(l => l.name !== "Other").slice(0, 5);
+  const rowH = 46, LY = 112;
+  const H = Math.max(340, LY + langs.length * rowH + 36);
+
   const cells = [
     ["CONTRIBUTIONS", fmt(s.total), "last 12 months"],
     ["COMMITS", fmt(s.commits), `${fmt(s.prs)} pull requests`],
     ["PUBLIC REPOS", fmt(s.repos), "owned, non-fork"],
-    ["LONGEST STREAK", `${s.longest}`, `current · ${s.current} ${s.current === 1 ? "day" : "days"}`],
+    ["LONGEST STREAK", `${s.longest}d`, `current · ${s.current}d`],
   ];
   const nums = cells.map(([label, val, sub], i) => {
-    const x = X + (i % 2) * 250, y = 112 + Math.floor(i / 2) * 118;
+    const x = X + (i % 2) * 236, y = 116 + Math.floor(i / 2) * 116;
     return `<text x="${x}" y="${y}" class="label">${label}</text>
 <text x="${x}" y="${y + 50}" style="font-size:44px;font-weight:600;letter-spacing:-1.4px">${esc(val)}</text>
 <text x="${x}" y="${y + 76}" class="mono" style="font-size:14px;fill:${t.fg3}">${esc(sub)}</text>`;
   }).join("\n");
 
-  const LX = MID + 48, BW = W - LX - X;
-  const colors = t.langs;
-  let x = LX, bar = "";
-  s.langs.forEach((l, i) => {
-    const w = Math.max(3, (l.pct / 100) * BW - 4);
-    bar += `<rect x="${x.toFixed(1)}" y="104" width="${w.toFixed(1)}" height="12" rx="3" fill="${colors[i % colors.length]}"/>`;
-    x += (l.pct / 100) * BW;
-  });
-  const legend = s.langs.map((l, i) => {
-    const lx = LX + (i % 2) * (BW / 2 + 12), ly = 168 + Math.floor(i / 2) * 52;
-    return `<rect x="${lx}" y="${ly - 11}" width="11" height="11" rx="2.5" fill="${colors[i % colors.length]}"/>
-<text x="${lx + 24}" y="${ly}" style="font-size:18px;font-weight:500">${esc(l.name)}</text>
-<text x="${lx + BW / 2 - 36}" y="${ly}" class="mono" text-anchor="end" style="font-size:15px;fill:${t.fg3}">${l.pct.toFixed(1)}%</text>`;
+  const LX = MID + 48, RX = W - X;
+  const nameW = 150, pctW = 64, barX = LX + 34 + nameW, barW = RX - pctW - barX;
+  const maxPct = Math.max(...langs.map(l => l.pct));
+  const rows = langs.map((l, i) => {
+    const y = LY + i * rowH;
+    const icon = LANG_LOGO[l.name] && logo(LANG_LOGO[l.name], LX, y - 17, 22, t, t.mode);
+    const mark = icon || `<rect x="${LX + 6}" y="${y - 11}" width="10" height="10" rx="2.5" fill="${t.fg3}"/>`;
+    const fill = Math.max(4, (l.pct / maxPct) * barW);
+    return `${mark}
+<text x="${LX + 34}" y="${y}" style="font-size:18px;font-weight:500">${esc(l.name)}</text>
+<rect x="${barX}" y="${y - 9}" width="${barW}" height="6" rx="3" fill="${t.grid}"/>
+<rect x="${barX}" y="${y - 9}" width="${fill.toFixed(1)}" height="6" rx="3" fill="${i === 0 ? t.accent : t.fg2}"/>
+<text x="${RX}" y="${y}" class="mono" text-anchor="end" style="font-size:15px;fill:${i === 0 ? t.fg : t.fg3}">${l.pct.toFixed(1)}%</text>`;
   }).join("\n");
 
-  const head = `<text x="${X}" y="60" class="label" style="fill:${t.accent}">GITHUB · LAST 12 MONTHS</text>
-<text x="${LX}" y="60" class="label" style="fill:${t.accent}">LANGUAGES · BY CODE SIZE</text>
+  const gh = glyph("github", X, 44, 18, t.fg);
+  const head = `${gh}<text x="${X + 28}" y="58" class="label" style="fill:${t.fg2}">GITHUB · LAST 12 MONTHS</text>
+<text x="${LX}" y="58" class="label" style="fill:${t.fg2}">LANGUAGES · BY CODE SIZE</text>
 <line x1="${MID}" y1="44" x2="${MID}" y2="${H - 44}" stroke="${t.border}"/>
-<line x1="${X}" y1="${112 + 96}" x2="${MID - 48}" y2="${112 + 96}" stroke="${t.grid}"/>`;
-  return svg(W, H, t, card(W, H, t, 20) + head + nums + bar + legend,
+<line x1="${X}" y1="${116 + 96}" x2="${MID - 48}" y2="${116 + 96}" stroke="${t.grid}"/>`;
+  return svg(W, H, t, card(W, H, t, 20) + head + nums + rows,
     `GitHub overview: ${s.total} contributions and ${s.commits} commits in the last year, ${s.repos} public repositories, longest streak ${s.longest} days. Languages: ` +
     s.langs.map(l => `${l.name} ${l.pct.toFixed(1)}%`).join(", "));
 }
@@ -134,7 +142,7 @@ export function placeholder(w, h, label, t) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(OUT, { recursive: true });
-  const write = (name, fn) => { for (const [mode, t] of Object.entries(THEMES)) writeFileSync(join(OUT, `${name}${mode === "dark" ? "" : "-light"}.svg`), fn(t)); };
+  const write = (name, fn) => { for (const [mode, base] of Object.entries(THEMES)) writeFileSync(join(OUT, `${name}${mode === "dark" ? "" : "-light"}.svg`), fn({ ...base, mode })); };
   if (process.argv.includes("--placeholders")) {
     write("overview", t => placeholder(1200, 340, "SYNCING WITH GITHUB", t));
   } else {
