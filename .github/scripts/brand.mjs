@@ -143,24 +143,15 @@ const b64 = (f) => readFileSync(join(here, f)).toString("base64");
 function header(t) {
   const W = 1200, H = 340, P = 22;
   const ph = H - P * 2, px = W - P - ph;           // square portrait, right side
-  const focus = ["Java", "Spring Boot", "Kafka", "Docker", "Kubernetes", "AWS", "Spring AI"];
-  let fx = 64, chips = "";
-  for (const f of focus) {
-    const w = measure(f, 14, "mono") + 20;
-    chips += `<rect x="${fx}" y="250" width="${w}" height="28" rx="6" fill="${t.surface}" stroke="${t.border}"/>
-<text x="${fx + 10}" y="269" class="mono" style="font-size:14px;fill:${t.fg2}">${esc(f)}</text>`;
-    fx += w + 8;
-  }
   const body = `${card(W, H, t, 20)}
 <defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath>
 <clipPath id="pc"><rect x="${px}" y="${P}" width="${ph}" height="${ph}" rx="14"/></clipPath></defs>
 <g clip-path="url(#hc)">${dots(px - 24, H, t, "h")}</g>
-<text x="64" y="84" class="label" style="fill:${t.fg3}">~/swadesh</text>
-<text x="62" y="150" style="font-size:56px;font-weight:600;letter-spacing:-1.8px">${esc(PERSON.name)}</text>
-<rect x="64" y="176" width="8" height="8" rx="1" fill="${t.accent}"/>
-<text x="82" y="184" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
-<text x="64" y="224" style="font-size:21px;fill:${t.fg2}">${esc(PERSON.tagline)}</text>
-${chips}
+<text x="64" y="106" class="label" style="fill:${t.fg3}">~/swadesh</text>
+<text x="62" y="172" style="font-size:56px;font-weight:600;letter-spacing:-1.8px">${esc(PERSON.name)}</text>
+<rect x="64" y="198" width="8" height="8" rx="1" fill="${t.accent}"/>
+<text x="82" y="206" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
+<text x="64" y="248" style="font-size:21px;fill:${t.fg2}">${esc(PERSON.tagline)}</text>
 <image href="data:image/jpeg;base64,${b64("portrait.jpg")}" x="${px}" y="${P}" width="${ph}" height="${ph}" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>
 <rect x="${px + 0.5}" y="${P + 0.5}" width="${ph - 1}" height="${ph - 1}" rx="14" fill="none" stroke="${t.border}"/>`;
   return svg(W, H, t, body, `${PERSON.name} — Backend, DevOps and AI engineer. ${PERSON.tagline}`);
