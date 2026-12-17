@@ -147,14 +147,13 @@ function header(t) {
 <defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath>
 <clipPath id="pc"><rect x="${px}" y="${P}" width="${ph}" height="${ph}" rx="14"/></clipPath></defs>
 <g clip-path="url(#hc)">${dots(px - 24, H, t, "h")}</g>
-<text x="64" y="106" class="label" style="fill:${t.fg3}">~/swadesh</text>
-<text x="62" y="172" style="font-size:56px;font-weight:600;letter-spacing:-1.8px">${esc(PERSON.name)}</text>
-<rect x="64" y="198" width="8" height="8" rx="1" fill="${t.accent}"/>
-<text x="82" y="206" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
-<text x="64" y="248" style="font-size:21px;fill:${t.fg2}">${esc(PERSON.tagline)}</text>
+<text x="64" y="126" class="label" style="fill:${t.fg3}">~/swadesh</text>
+<text x="62" y="192" style="font-size:56px;font-weight:600;letter-spacing:-1.8px">${esc(PERSON.name)}</text>
+<rect x="64" y="218" width="8" height="8" rx="1" fill="${t.accent}"/>
+<text x="82" y="226" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
 <image href="data:image/jpeg;base64,${b64("portrait.jpg")}" x="${px}" y="${P}" width="${ph}" height="${ph}" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>
 <rect x="${px + 0.5}" y="${P + 0.5}" width="${ph - 1}" height="${ph - 1}" rx="14" fill="none" stroke="${t.border}"/>`;
-  return svg(W, H, t, body, `${PERSON.name} — Backend, DevOps and AI engineer. ${PERSON.tagline}`);
+  return svg(W, H, t, body, `${PERSON.name} — Backend, DevOps and AI engineer`);
 }
 
 function section(t, [num, title]) {
@@ -239,7 +238,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const [mode, base] of Object.entries(THEMES)) {
     const t = { ...base, mode };
     const sfx = mode === "dark" ? "" : "-light";
-    put(`hero${sfx}.svg`, header(t));
+    put(`hero2${sfx}.svg`, header(t));
     put(`stack${sfx}.svg`, stack(t));
     SECTIONS.forEach((s) => put(`sec-${s[1].toLowerCase().replace(/\s+/g, "-")}${sfx}.svg`, section(t, s)));
     LINKS.forEach((l) => put(`link-${l.id}${sfx}.svg`, linkButton(t, l)));
