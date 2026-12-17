@@ -129,30 +129,47 @@ export function langsSvg(s, t) {
 }
 
 export function activitySvg(s, t) {
-  const counts = s.weeks.flatMap(w => w.contributionDays.map(d => d.contributionCount)).filter(c => c > 0).sort((a, b) => a - b);
-  const q = p => counts.length ? counts[Math.min(counts.length - 1, Math.floor(p * counts.length))] : 1;
-  const th = [q(0.25), q(0.5), q(0.75), q(0.95)];
-  const level = c => c === 0 ? 0 : c <= th[0] ? 1 : c <= th[1] ? 2 : c <= th[2] ? 3 : c <= th[3] ? 4 : 5;
-  const X0 = 84, Y0 = 92, W = 1200;
-  const G = 4, S = Math.floor((W - X0 - 36 - (s.weeks.length - 1) * G) / s.weeks.length);
-  let cells = "", months = "", lastMonth = -1;
-  s.weeks.forEach((w, wi) => {
-    w.contributionDays.forEach(d => {
-      cells += `<rect x="${X0 + wi * (S + G)}" y="${Y0 + d.weekday * (S + G)}" width="${S}" height="${S}" rx="3" fill="${t.scale[level(d.contributionCount)]}"><title>${d.date}: ${d.contributionCount}</title></rect>`;
-    });
-    const m = new Date(w.contributionDays[0].date + "T00:00:00Z").getUTCMonth();
-    if (m !== lastMonth && wi < s.weeks.length - 2) {
-      months += `<text x="${X0 + wi * (S + G)}" y="${Y0 - 14}" class="label">${"JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ")[m]}</text>`;
-      lastMonth = m;
-    }
+  // Weekly contributions as a smooth area chart (the calendar already appears on the GitHub profile).
+  const W = 1200, H = 360, L = 72, R = 36, T = 96, B = 64;
+  const weeks = s.weeks.map(w => ({ date: w.contributionDays[0].date, n: w.contributionDays.reduce((a, d) => a + d.contributionCount, 0) }));
+  const max = Math.max(...weeks.map(w => w.n), 1);
+  const step = max <= 20 ? 5 : max <= 50 ? 10 : max <= 100 ? 25 : max <= 200 ? 50 : 100;
+  const top = Math.ceil(max / step) * step;
+  const cw = W - L - R, ch = H - T - B;
+  const pts = weeks.map((w, i) => [L + (i / (weeks.length - 1)) * cw, T + ch - (w.n / top) * ch]);
+  // Catmull-Rom → cubic Bézier, clamped so the curve never dips below zero.
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c = (v) => Math.min(T + ch, v);
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${c(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)}, ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${c(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  const area = `${d} L${pts.at(-1)[0].toFixed(1)} ${T + ch} L${pts[0][0].toFixed(1)} ${T + ch} Z`;
+  let grid = "";
+  for (let v = 0; v <= top; v += step) {
+    const y = T + ch - (v / top) * ch;
+    grid += `<line x1="${L}" y1="${y.toFixed(1)}" x2="${W - R}" y2="${y.toFixed(1)}" stroke="${t.grid}"${v ? ` stroke-dasharray="3 5"` : ""}/><text x="${L - 14}" y="${(y + 4).toFixed(1)}" class="label" text-anchor="end">${v}</text>`;
+  }
+  let months = "", last = -1;
+  weeks.forEach((w, i) => {
+    const m = new Date(w.date + "T00:00:00Z").getUTCMonth();
+    if (m !== last && i < weeks.length - 2 && i > 0) { months += `<text x="${pts[i][0].toFixed(1)}" y="${H - B + 28}" class="label" text-anchor="middle">${"JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ")[m]}</text>`; }
+    last = m;
   });
-  const days = ["MON", "WED", "FRI"].map((d, i) => `<text x="36" y="${Y0 + (1 + i * 2) * (S + G) + S - 4}" class="label">${d}</text>`).join("");
-  const H = Y0 + 7 * (S + G) + 64;
-  const legend = t.scale.map((c, i) => `<rect x="${W - 36 - 44 - (t.scale.length - i) * (S + G)}" y="${H - 44}" width="${S}" height="${S}" rx="3" fill="${c}"/>`).join("");
-  const foot = `<text x="36" y="${H - 30}" style="font-size:16px;fill:${t.fg2}"><tspan style="font-weight:600;fill:${t.fg}">${fmt(s.total)}</tspan> contributions in the last year</text>
-<text x="${W - 36 - 44 - t.scale.length * (S + G) - 12}" y="${H - 30}" class="label" text-anchor="end">LESS</text>${legend}<text x="${W - 36}" y="${H - 30}" class="label" text-anchor="end">MORE</text>
-<text x="36" y="50" class="label" style="fill:${t.accent}">CONTRIBUTIONS · ${esc(LOGIN.toUpperCase())}</text>`;
-  return svg(W, H, t, card(W, H, t, 20) + months + days + cells + foot, `Contribution calendar: ${s.total} contributions in the last year`);
+  const peak = weeks.reduce((a, w, i) => (w.n > weeks[a].n ? i : a), 0);
+  const [px, py] = pts[peak];
+  const peakLabel = `peak · ${weeks[peak].n}/wk`;
+  const anchor = px > W - 200 ? "end" : "start";
+  const marks = `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${t.bg}" stroke="${t.accent}" stroke-width="2.5"/>
+<text x="${(px + (anchor === "end" ? -12 : 12)).toFixed(1)}" y="${(py - 10).toFixed(1)}" class="mono" text-anchor="${anchor}" style="font-size:13px;fill:${t.fg2}">${peakLabel}</text>
+<circle cx="${pts.at(-1)[0].toFixed(1)}" cy="${pts.at(-1)[1].toFixed(1)}" r="4" fill="${t.accent}"/>`;
+  const avg = (s.total / weeks.length).toFixed(1);
+  const head = `<text x="36" y="50" class="label" style="fill:${t.accent}">CONTRIBUTIONS PER WEEK · LAST 12 MONTHS</text>
+<text x="${W - 36}" y="50" class="mono" text-anchor="end" style="font-size:14px;fill:${t.fg3}"><tspan style="fill:${t.fg};font-weight:500">${fmt(s.total)}</tspan> total · <tspan style="fill:${t.fg};font-weight:500">${avg}</tspan> avg/wk</text>`;
+  const defs = `<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.accent}" stop-opacity=".28"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient></defs>`;
+  return svg(W, H, t, card(W, H, t, 20) + defs + head + grid + months +
+    `<path d="${area}" fill="url(#ag)"/><path d="${d}" fill="none" stroke="${t.accent}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` + marks,
+    `Weekly contributions over the last year: ${s.total} total, peak ${weeks[peak].n} in one week`);
 }
 
 export function placeholder(w, h, label, t) {
@@ -165,7 +182,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes("--placeholders")) {
     write("stats", t => placeholder(600, 320, "SYNCING WITH GITHUB", t));
     write("languages", t => placeholder(600, 320, "SYNCING WITH GITHUB", t));
-    write("activity", t => placeholder(1200, 300, "SYNCING WITH GITHUB", t));
   } else {
     const s = summarize(await load());
     write("stats", t => statsSvg(s, t));

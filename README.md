@@ -72,7 +72,7 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/stats-light.svg"><img src="assets/stats/stats.svg" width="49%" alt="GitHub stats: contributions, streaks and public repositories"></picture>
   <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/languages-light.svg"><img src="assets/stats/languages.svg" width="49%" alt="Languages by code size across public repositories"></picture>
-  <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/activity-light.svg"><img src="assets/stats/activity.svg" width="99%" alt="Contribution calendar for the last year"></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/activity-light.svg"><img src="assets/stats/activity.svg" width="99%" alt="Weekly contributions over the last year, as a line graph"></picture>
 </p>
 
 ---
