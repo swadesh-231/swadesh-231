@@ -4,7 +4,7 @@
 text{font-family:'Geist',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1F2328}
 .mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .label{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:1.6px;fill:#818B98}</style>
-<rect x=".5" y=".5" width="599" height="319" rx="16" fill="#FFFFFF" stroke="#D1D9E0"/>
+<rect x=".5" y=".5" width="599" height="319" rx="16" fill="#FBF8F1" stroke="#E2DACB"/>
 <text x="36" y="58" class="label" style="fill:#0969DA">02  INFRA</text>
 <text x="494.18" y="58" class="label">SOURCE</text>
 <path d="M553 59 l10 -10 M555 49 h8 v8" fill="none" stroke="#818B98" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -12,9 +12,9 @@ text{font-family:'Geist',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fil
 <text x="36" y="150" style="font-size:19px;fill:#59636E">Self-hosted, Judge0-compatible code execution engine.</text>
 <text x="36" y="179" style="font-size:19px;fill:#59636E">Runs untrusted code in Firecracker microVMs or Docker,</text>
 <text x="36" y="208" style="font-size:19px;fill:#59636E">queued through Redis.</text>
-<rect x="36" y="254" width="80.80000000000001" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
-<text x="47" y="274" class="mono" style="font-size:14px;fill:#59636E">Node.js</text><rect x="124.80000000000001" y="254" width="72.4" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
-<text x="135.8" y="274" class="mono" style="font-size:14px;fill:#59636E">BullMQ</text><rect x="205.20000000000002" y="254" width="64" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
-<text x="216.20000000000002" y="274" class="mono" style="font-size:14px;fill:#59636E">Redis</text><rect x="277.20000000000005" y="254" width="72.4" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
-<text x="288.20000000000005" y="274" class="mono" style="font-size:14px;fill:#59636E">Docker</text><rect x="357.6" y="254" width="114.39999999999998" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
+<rect x="36" y="254" width="80.80000000000001" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
+<text x="47" y="274" class="mono" style="font-size:14px;fill:#59636E">Node.js</text><rect x="124.80000000000001" y="254" width="72.4" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
+<text x="135.8" y="274" class="mono" style="font-size:14px;fill:#59636E">BullMQ</text><rect x="205.20000000000002" y="254" width="64" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
+<text x="216.20000000000002" y="274" class="mono" style="font-size:14px;fill:#59636E">Redis</text><rect x="277.20000000000005" y="254" width="72.4" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
+<text x="288.20000000000005" y="274" class="mono" style="font-size:14px;fill:#59636E">Docker</text><rect x="357.6" y="254" width="114.39999999999998" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
 <text x="368.6" y="274" class="mono" style="font-size:14px;fill:#59636E">Firecracker</text></svg>

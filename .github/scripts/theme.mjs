@@ -11,13 +11,13 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const THEMES = {
   dark: {
     bg: "#0D1117", surface: "#151B23", border: "#262C36", grid: "#1B222C",
-    fg: "#F0F6FC", fg2: "#9198A1", fg3: "#656C76",
+    fg: "#EDE6D6", fg2: "#A39E93", fg3: "#6E6A62",
     accent: "#4493F8", accentSoft: "#121D2F",
     scale: ["#151B23", "#1B2A44", "#1F4A86", "#2F6FD0", "#4493F8", "#9CC4FF"],
-    langs: ["#4493F8", "#F0F6FC", "#9198A1", "#656C76", "#3D444D", "#262C36"],
+    langs: ["#4493F8", "#EDE6D6", "#9198A1", "#656C76", "#3D444D", "#262C36"],
   },
   light: {
-    bg: "#FFFFFF", surface: "#F6F8FA", border: "#D1D9E0", grid: "#EFF2F5",
+    bg: "#FBF8F1", surface: "#F4EFE4", border: "#E2DACB", grid: "#EFE9DD",
     fg: "#1F2328", fg2: "#59636E", fg3: "#818B98",
     accent: "#0969DA", accentSoft: "#DDF4FF",
     scale: ["#F6F8FA", "#DDF4FF", "#B6E3FF", "#54AEFF", "#0969DA", "#0A3069"],

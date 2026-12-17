@@ -4,7 +4,7 @@
 text{font-family:'Geist',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1F2328}
 .mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .label{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:1.6px;fill:#818B98}</style>
-<rect x=".5" y=".5" width="163" height="51" rx="25.5" fill="#F6F8FA" stroke="#D1D9E0"/>
-<g style="--inv:#FFFFFF"><g transform="translate(20 16) scale(0.8333333333333334)"><path d="M14 2.5H6.5a1.5 1.5 0 0 0-1.5 1.5v16a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V7.5z" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2.5v5h5M8.5 13h7M8.5 17h5" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<rect x=".5" y=".5" width="163" height="51" rx="25.5" fill="#F4EFE4" stroke="#E2DACB"/>
+<g style="--inv:#FBF8F1"><g transform="translate(20 16) scale(0.8333333333333334)"><path d="M14 2.5H6.5a1.5 1.5 0 0 0-1.5 1.5v16a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V7.5z" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2.5v5h5M8.5 13h7M8.5 17h5" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 <text x="52" y="32" style="font-size:17px;font-weight:500">Resume</text>
 <path d="M134 31 l10 -10 M136 21 h8 v8" fill="none" stroke="#818B98" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>

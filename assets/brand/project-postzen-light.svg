@@ -4,7 +4,7 @@
 text{font-family:'Geist',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1F2328}
 .mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .label{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:1.6px;fill:#818B98}</style>
-<rect x=".5" y=".5" width="599" height="319" rx="16" fill="#FFFFFF" stroke="#D1D9E0"/>
+<rect x=".5" y=".5" width="599" height="319" rx="16" fill="#FBF8F1" stroke="#E2DACB"/>
 <text x="36" y="58" class="label" style="fill:#0969DA">06  SAAS</text>
 <text x="512.12" y="58" class="label">LIVE</text>
 <path d="M553 59 l10 -10 M555 49 h8 v8" fill="none" stroke="#818B98" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -12,8 +12,8 @@ text{font-family:'Geist',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fil
 <text x="36" y="150" style="font-size:19px;fill:#59636E">Social media scheduler for X, LinkedIn, Instagram,</text>
 <text x="36" y="179" style="font-size:19px;fill:#59636E">Facebook and Threads, with AI-assisted drafting and</text>
 <text x="36" y="208" style="font-size:19px;fill:#59636E">background publishing.</text>
-<rect x="36" y="254" width="105.99999999999999" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
-<text x="47" y="274" class="mono" style="font-size:14px;fill:#59636E">Next.js 16</text><rect x="150" y="254" width="80.80000000000001" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
-<text x="161" y="274" class="mono" style="font-size:14px;fill:#59636E">Drizzle</text><rect x="238.8" y="254" width="105.99999999999999" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
-<text x="249.8" y="274" class="mono" style="font-size:14px;fill:#59636E">PostgreSQL</text><rect x="352.8" y="254" width="80.80000000000001" height="30" rx="7" fill="#F6F8FA" stroke="#D1D9E0"/>
+<rect x="36" y="254" width="105.99999999999999" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
+<text x="47" y="274" class="mono" style="font-size:14px;fill:#59636E">Next.js 16</text><rect x="150" y="254" width="80.80000000000001" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
+<text x="161" y="274" class="mono" style="font-size:14px;fill:#59636E">Drizzle</text><rect x="238.8" y="254" width="105.99999999999999" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
+<text x="249.8" y="274" class="mono" style="font-size:14px;fill:#59636E">PostgreSQL</text><rect x="352.8" y="254" width="80.80000000000001" height="30" rx="7" fill="#F4EFE4" stroke="#E2DACB"/>
 <text x="363.8" y="274" class="mono" style="font-size:14px;fill:#59636E">Inngest</text></svg>
