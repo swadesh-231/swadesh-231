@@ -29,7 +29,7 @@ const PERSON = {
 const SECTIONS = [["01", "ABOUT"], ["02", "SELECTED WORK"], ["03", "STACK"], ["04", "ACTIVITY"]];
 
 const LINKS = [
-  { id: "portfolio", label: "swadesh.dev", icon: "monogram" },
+  { id: "portfolio", label: "swadesh.dev", icon: "avatar" },
   { id: "linkedin", label: "LinkedIn", icon: "linkedin" },
   { id: "x", label: "@Swadesh072", icon: "x" },
   { id: "leetcode", label: "LeetCode", icon: "leetcode" },
@@ -95,6 +95,7 @@ export function logo(name, x, y, size, t, mode) {
 function mark(name, x, y, size, t, mode, color = t.fg) {
   const map = { springboot: "spring", springsecurity: "spring", spring: "spring", kafka: "apachekafka", nodejs: "nodejs", aws: "amazonwebservices", tailwind: "tailwindcss", nextjs: "nextjs" };
   if (name === "monogram") return monogram(x, y, size, t);
+  if (name === "avatar") return `<defs><clipPath id="av${x}"><circle cx="${x + size / 2}" cy="${y + size / 2}" r="${size / 2}"/></clipPath></defs><image href="data:image/jpeg;base64,${b64("avatar.jpg")}" x="${x}" y="${y}" width="${size}" height="${size}" clip-path="url(#av${x})"/>`;
   // Logos that are mostly black/very dark: use a crisp single-colour mark on dark backgrounds.
   const DARK_MONO = new Set(["kafka", "prisma", "mysql", "nextjs"]);
   if (mode === "dark" && DARK_MONO.has(name)) return glyph(name, x, y, size, color);
@@ -137,25 +138,32 @@ function dots(w, h, t, id) {
 }
 
 // ================================================================ renderers
+const b64 = (f) => readFileSync(join(here, f)).toString("base64");
+
 function header(t) {
-  const W = 1200, H = 340;
-  const sx = 760;
-  const spec = PERSON.spec.map(([k, v], i) => {
-    const y = 112 + i * 38;
-    return `<text x="${sx}" y="${y}" class="mono" style="font-size:16px;fill:${t.fg3}">${esc(k)}</text>
-<text x="${sx + 96}" y="${y}" class="mono" style="font-size:16px;fill:${t.fg2}">${esc(v)}</text>`;
-  }).join("\n");
+  const W = 1200, H = 340, P = 22;
+  const ph = H - P * 2, px = W - P - ph;           // square portrait, right side
+  const focus = ["Java", "Spring Boot", "Kafka", "Docker", "Kubernetes", "AWS", "Spring AI"];
+  let fx = 64, chips = "";
+  for (const f of focus) {
+    const w = measure(f, 14, "mono") + 20;
+    chips += `<rect x="${fx}" y="250" width="${w}" height="28" rx="6" fill="${t.surface}" stroke="${t.border}"/>
+<text x="${fx + 10}" y="269" class="mono" style="font-size:14px;fill:${t.fg2}">${esc(f)}</text>`;
+    fx += w + 8;
+  }
   const body = `${card(W, H, t, 20)}
-<defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath></defs><g clip-path="url(#hc)">${dots(W, H, t, "h")}</g>
-${monogram(64, 64, 64, t)}
-<text x="64" y="190" style="font-size:54px;font-weight:600;letter-spacing:-1.6px">${esc(PERSON.name)}</text>
-<rect x="64" y="222" width="8" height="8" rx="1" fill="${t.accent}"/>
-<text x="82" y="230" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
-<text x="64" y="276" style="font-size:22px;fill:${t.fg2}">${esc(PERSON.tagline)}</text>
-<line x1="${sx - 40}" y1="72" x2="${sx - 40}" y2="${H - 72}" stroke="${t.border}"/>
-<text x="${sx}" y="76" class="label">~/swadesh  $ cat profile.yml</text>
-${spec}`;
-  return svg(W, H, t, body, `${PERSON.name} — Backend Engineer. ${PERSON.tagline}`);
+<defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="20"/></clipPath>
+<clipPath id="pc"><rect x="${px}" y="${P}" width="${ph}" height="${ph}" rx="14"/></clipPath></defs>
+<g clip-path="url(#hc)">${dots(px - 24, H, t, "h")}</g>
+<text x="64" y="84" class="label" style="fill:${t.fg3}">~/swadesh</text>
+<text x="62" y="150" style="font-size:56px;font-weight:600;letter-spacing:-1.8px">${esc(PERSON.name)}</text>
+<rect x="64" y="176" width="8" height="8" rx="1" fill="${t.accent}"/>
+<text x="82" y="184" class="mono" style="font-size:15px;letter-spacing:2.4px;fill:${t.accent}">${esc(PERSON.role)}</text>
+<text x="64" y="224" style="font-size:21px;fill:${t.fg2}">${esc(PERSON.tagline)}</text>
+${chips}
+<image href="data:image/jpeg;base64,${b64("portrait.jpg")}" x="${px}" y="${P}" width="${ph}" height="${ph}" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>
+<rect x="${px + 0.5}" y="${P + 0.5}" width="${ph - 1}" height="${ph - 1}" rx="14" fill="none" stroke="${t.border}"/>`;
+  return svg(W, H, t, body, `${PERSON.name} — Backend, DevOps and AI engineer. ${PERSON.tagline}`);
 }
 
 function section(t, [num, title]) {
