@@ -239,7 +239,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const [mode, base] of Object.entries(THEMES)) {
     const t = { ...base, mode };
     const sfx = mode === "dark" ? "" : "-light";
-    put(`header${sfx}.svg`, header(t));
+    put(`hero${sfx}.svg`, header(t));
     put(`stack${sfx}.svg`, stack(t));
     SECTIONS.forEach((s) => put(`sec-${s[1].toLowerCase().replace(/\s+/g, "-")}${sfx}.svg`, section(t, s)));
     LINKS.forEach((l) => put(`link-${l.id}${sfx}.svg`, linkButton(t, l)));
