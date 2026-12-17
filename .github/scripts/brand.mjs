@@ -58,11 +58,12 @@ export const PROJECTS = [
 ];
 
 const STACK = [
-  ["LANGUAGES", [["java", "Java"], ["typescript", "TypeScript"], ["javascript", "JavaScript"], ["go", "Go", "learning"]]],
-  ["BACKEND", [["springboot", "Spring Boot"], ["springsecurity", "Spring Security"], ["spring", "Spring AI"], ["hibernate", "Hibernate"], ["kafka", "Kafka"], ["nodejs", "Node.js"]]],
+  ["BACKEND", [["java", "Java"], ["springboot", "Spring Boot"], ["springsecurity", "Spring Security"], ["hibernate", "Hibernate"], ["kafka", "Kafka"], ["nodejs", "Node.js"]]],
+  ["DEVOPS", [["docker", "Docker"], ["kubernetes", "Kubernetes"], ["aws", "AWS"], ["linux", "Linux"], ["jenkins", "Jenkins"], ["githubactions", "Actions"]]],
   ["DATA", [["postgresql", "PostgreSQL"], ["redis", "Redis"], ["mysql", "MySQL"], ["mongodb", "MongoDB"], ["prisma", "Prisma"], ["drizzle", "Drizzle"]]],
-  ["INFRA", [["docker", "Docker"], ["kubernetes", "Kubernetes"], ["aws", "AWS"], ["linux", "Linux"], ["jenkins", "Jenkins"], ["githubactions", "Actions"]]],
-  ["FRONTEND", [["nextjs", "Next.js"], ["react", "React"], ["tailwind", "Tailwind"], ["shadcn", "shadcn/ui"]]],
+  ["AI", [["spring", "Spring AI"], ["rag", "RAG pipelines"], ["agent", "Agents"]]],
+  ["FRONTEND", [["nextjs", "Next.js"], ["react", "React"], ["typescript", "TypeScript"], ["tailwind", "Tailwind"]]],
+  ["EXPLORING", [["go", "Go", "learning"]]],
 ];
 
 // ================================================================ glyphs
@@ -77,6 +78,8 @@ function glyph(name, x, y, size, color) {
     case "doc": return g(`<path d="M14 2.5H6.5a1.5 1.5 0 0 0-1.5 1.5v16a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V7.5z" ${stroke}/><path d="M14 2.5v5h5M8.5 13h7M8.5 17h5" ${stroke}/>`);
     case "linkedin": return g(`<rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="${color}"/><text x="12" y="17.6" text-anchor="middle" style="font-weight:600;font-size:14px;fill:var(--inv)">in</text>`);
     case "aws": return g(`<text x="12" y="16" text-anchor="middle" class="mono" style="font-weight:500;font-size:10.5px;fill:${color}">aws</text><path d="M4 18.5c5 3 11 3 16 0" ${stroke}/>`);
+    case "rag": return g(`<ellipse cx="12" cy="5.5" rx="7.5" ry="3" ${stroke}/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" ${stroke}/>`);
+    case "agent": return g(`<circle cx="12" cy="5" r="2.6" ${stroke}/><circle cx="5" cy="18.5" r="2.6" ${stroke}/><circle cx="19" cy="18.5" r="2.6" ${stroke}/><path d="M10.7 7.3 6.3 16.2M13.3 7.3l4.4 8.9M7.6 18.5h8.8" ${stroke}/>`);
     default: return "";
   }
 }

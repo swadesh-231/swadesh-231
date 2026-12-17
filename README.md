@@ -12,19 +12,19 @@
 
 ---
 
-### 🙋 About me
+### About
 
-- ⚙️ **Backend first** — Java and Spring Boot services, REST APIs, auth, and event-driven systems with Kafka
-- 🚢 **DevOps** — containerised with Docker, orchestrated on Kubernetes, shipped through Jenkins and GitHub Actions to AWS and Linux
-- 🤖 **AI** — LLM-backed services with Spring AI, RAG pipelines and agent workflows
-- 🧩 **Full stack when needed** — Next.js, React and TypeScript on the front end
-- 🌱 Currently learning **Go** and exploring **distributed systems**
-- 💼 Now: freelance software engineer · Before: web development intern at **CodSoft**, Spring Boot + Kafka backend simulation at **Forage**
-- 🎓 B.Tech in Computer Engineering — Lovely Professional University (2024)
+- **Backend first** — Java and Spring Boot services, REST APIs, auth, and event-driven systems with Kafka
+- **DevOps** — containerised with Docker, orchestrated on Kubernetes, shipped through Jenkins and GitHub Actions to AWS and Linux
+- **AI** — LLM-backed services with Spring AI, RAG pipelines and agent workflows
+- **Full stack when needed** — Next.js, React and TypeScript on the front end
+- **Exploring** — Go and distributed systems
+- **Experience** — freelance software engineer now; previously web development intern at CodSoft and Spring Boot + Kafka backend simulation at Forage
+- **Education** — B.Tech in Computer Engineering, Lovely Professional University (2024)
 
 ---
 
-### 🚀 Featured projects
+### Featured projects
 
 | Project | What it does | Built with |
 | :-- | :-- | :-- |
@@ -39,29 +39,15 @@
 
 ---
 
-### 🛠️ Languages and Tools
+### Stack
 
-**Languages**<br>
-<img src="https://skillicons.dev/icons?i=java,kotlin,go,py,js,ts,bash" alt="Java, Kotlin, Go, Python, JavaScript, TypeScript, Bash" />
-
-**Backend**<br>
-<img src="https://skillicons.dev/icons?i=spring,nodejs,express,graphql,kafka,rabbitmq,elasticsearch" alt="Spring, Node.js, Express, GraphQL, Kafka, RabbitMQ, Elasticsearch" />
-
-**Databases**<br>
-<img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis,firebase,appwrite" alt="PostgreSQL, MySQL, MongoDB, Redis, Firebase, Appwrite" />
-
-**DevOps & Cloud**<br>
-<img src="https://skillicons.dev/icons?i=docker,kubernetes,jenkins,aws,heroku,nginx,linux" alt="Docker, Kubernetes, Jenkins, AWS, Heroku, Nginx, Linux" />
-
-**Frontend**<br>
-<img src="https://skillicons.dev/icons?i=react,redux,tailwind,materialui" alt="React, Redux, Tailwind CSS, Material UI" />
-
-**Testing & Tools**<br>
-<img src="https://skillicons.dev/icons?i=jest,selenium,git,androidstudio" alt="Jest, Selenium, Git, Android Studio" />
+<p align="center">
+  <picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/stack-light.svg"><img src="assets/brand/stack.svg" width="100%" alt="Stack. Backend: Java, Spring Boot, Spring Security, Hibernate, Kafka, Node.js. DevOps: Docker, Kubernetes, AWS, Linux, Jenkins, GitHub Actions. Data: PostgreSQL, Redis, MySQL, MongoDB, Prisma, Drizzle. AI: Spring AI, RAG pipelines, agents. Frontend: Next.js, React, TypeScript, Tailwind. Exploring: Go."></picture>
+</p>
 
 ---
 
-### 📊 GitHub stats
+### GitHub
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats/overview-light.svg"><img src="assets/stats/overview.svg" width="100%" alt="GitHub overview: contributions, commits, public repositories, streaks and languages by code size"></picture>
@@ -69,4 +55,4 @@
 
 ---
 
-<p align="center"><i>Open to backend roles and freelance work — let's build something.</i></p>
+<p align="center"><sub>Open to backend, DevOps and AI engineering roles — and freelance work.</sub></p>

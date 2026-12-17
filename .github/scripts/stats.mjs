@@ -105,7 +105,7 @@ export function overviewSvg(s, t) {
   }).join("\n");
 
   const LX = MID + 48, BW = W - LX - X;
-  const colors = [t.accent, t.fg, t.fg2, t.fg3, t.scale[2], t.scale[1]];
+  const colors = t.langs;
   let x = LX, bar = "";
   s.langs.forEach((l, i) => {
     const w = Math.max(3, (l.pct / 100) * BW - 4);
